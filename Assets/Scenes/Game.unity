@@ -398,18 +398,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
---- !u!114 &988483970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1139731380}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f84ca31b7a144fa9d82e91a11c43a70, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!1001 &21083918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2460,8 +2448,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2697,8 +2685,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Sound
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3540,8 +3528,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4573,8 +4561,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: OK
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4708,8 +4696,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5032,8 +5020,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'HP: 120/120'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7628,8 +7616,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -19769,8 +19757,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: PlayerProfileService
   targetMethod: ChangeLevel
@@ -19795,51 +19783,6 @@ MonoBehaviour:
     variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
-  returnValueType: System.Void
-  showInherited: 0
-  callMode: 0
---- !u!114 &700000001
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 952
-  indentLevel: 0
-  description: 
-  targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
-  targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: PlayerProfileService
-  targetMethod: ChangeXp
-  targetMethodText: 'ChangeXp (Int32): Void'
-  methodParameters:
-  - objValue:
-      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      typeFullname: System.Int32
-      intValue: 5
-      boolValue: 0
-      floatValue: 0
-      stringValue:
-      colorValue: {r: 0, g: 0, b: 0, a: 0}
-      gameObjectValue: {fileID: 0}
-      materialValue: {fileID: 0}
-      objectValue: {fileID: 0}
-      spriteValue: {fileID: 0}
-      textureValue: {fileID: 0}
-      vector2Value: {x: 0, y: 0}
-      vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
-  saveReturnValue: 0
-  returnValueVariableKey:
   returnValueType: System.Void
   showInherited: 0
   callMode: 0
@@ -37543,8 +37486,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -37557,7 +37500,7 @@ MonoBehaviour:
       intValue: 4
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -37566,7 +37509,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -37588,8 +37531,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -37602,7 +37545,7 @@ MonoBehaviour:
       intValue: 0
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -37611,7 +37554,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -37633,8 +37576,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -37647,7 +37590,7 @@ MonoBehaviour:
       intValue: 1
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -37656,7 +37599,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -37678,8 +37621,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -37692,7 +37635,7 @@ MonoBehaviour:
       intValue: 2
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -37701,7 +37644,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -38075,8 +38018,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -38089,7 +38032,7 @@ MonoBehaviour:
       intValue: 5
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -38098,7 +38041,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -38243,8 +38186,8 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1894130924}
-  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  targetComponentAssemblyName: ItemCollectionService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: ItemCollectionService
   targetMethod: CollectItem
@@ -38257,7 +38200,7 @@ MonoBehaviour:
       intValue: 7
       boolValue: 0
       floatValue: 0
-      stringValue:
+      stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
       materialValue: {fileID: 0}
@@ -38266,7 +38209,7 @@ MonoBehaviour:
       textureValue: {fileID: 0}
       vector2Value: {x: 0, y: 0}
       vector3Value: {x: 0, y: 0, z: 0}
-    variableKey:
+    variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
   returnValueType: System.Boolean
@@ -41084,9 +41027,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e0897b1de6c94a4f8214a581891b558, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: 1
-  currentXp: 6
-  maxXp: 10
 --- !u!4 &694764795 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -41190,6 +41130,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 1632404400}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &700000001
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600660563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: 952
+  indentLevel: 0
+  description: 
+  targetObject: {fileID: 1139731380}
+  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
+  targetComponentFullname: UnityEngine.Component[]
+  targetComponentText: PlayerProfileService
+  targetMethod: ChangeXp
+  targetMethodText: 'ChangeXp (Int32): Void'
+  methodParameters:
+  - objValue:
+      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      typeFullname: System.Int32
+      intValue: 5
+      boolValue: 0
+      floatValue: 0
+      stringValue: 
+      colorValue: {r: 0, g: 0, b: 0, a: 0}
+      gameObjectValue: {fileID: 0}
+      materialValue: {fileID: 0}
+      objectValue: {fileID: 0}
+      spriteValue: {fileID: 0}
+      textureValue: {fileID: 0}
+      vector2Value: {x: 0, y: 0}
+      vector3Value: {x: 0, y: 0, z: 0}
+    variableKey: 
+  saveReturnValue: 0
+  returnValueVariableKey: 
+  returnValueType: System.Void
+  showInherited: 0
+  callMode: 0
 --- !u!1001 &718618344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41472,6 +41457,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
+      value: "\u30EA\u30FC\u30D1\u30FC"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: spriteSize
       value: 1.4
       objectReference: {fileID: 0}
@@ -41590,10 +41579,6 @@ PrefabInstance:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.data[4].outWeight
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: enemyName
-      value: "\u30EA\u30FC\u30D1\u30FC"
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: flowchart
@@ -44395,8 +44380,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4F5C\u696D\u54E1  Lv.12"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -45867,6 +45852,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+--- !u!114 &988483970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139731380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f84ca31b7a144fa9d82e91a11c43a70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1005680663
 GameObject:
   m_ObjectHideFlags: 0
@@ -45948,8 +45945,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -51665,8 +51662,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u3082\u3082  Lv.10"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -58036,12 +58033,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1278040514}
     m_Modifications:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
+      value: 2023
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: duration
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
+      value: ???
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: spriteSize
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
+      value: 540
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.size
@@ -58263,18 +58272,6 @@ PrefabInstance:
       propertyPath: animationCurve.m_Curve.Array.data[8].outWeight
       value: 0.33333334
       objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: startingHp
-      value: 540
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: level
-      value: 2023
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: enemyName
-      value: ???
-      objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: flowchart
       value: 
@@ -58431,12 +58428,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1278040514}
     m_Modifications:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: duration
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
+      value: ???
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: spriteSize
       value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
+      value: 999
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.size
@@ -58553,18 +58562,6 @@ PrefabInstance:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.data[4].outWeight
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: startingHp
-      value: 999
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: level
-      value: 999
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: enemyName
-      value: ???
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: flowchart
@@ -59664,8 +59661,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Lv.1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -60918,8 +60915,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'HP: 25/100'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -89876,8 +89873,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 1278040514}
     m_Modifications:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
+      value: "\u30CC\u30B7"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: spriteSize
       value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.size
@@ -89946,18 +89955,6 @@ PrefabInstance:
     - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: animationCurve.m_Curve.Array.data[1].outWeight
       value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: startingHp
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: level
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: enemyName
-      value: "\u30CC\u30B7"
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
       propertyPath: flowchart
@@ -90118,6 +90115,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a30e57663fe48b19fe315942079dad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyName: "\u30CC\u30B7"
+  level: 70
+  startingHp: 1000
   duration: 2
   animationCurve:
     serializedVersion: 2
@@ -90162,9 +90162,6 @@ MonoBehaviour:
     m_PostInfinity: 0
     m_RotationOrder: 4
   spriteSize: 1.5
-  enemyName: "\u30CC\u30B7"
-  level: 70
-  startingHp: 1000
 --- !u!1 &1752965111
 GameObject:
   m_ObjectHideFlags: 0
@@ -97366,8 +97363,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8373934834f42472cabaef6890a83677, type: 2}
+  m_sharedMaterial: {fileID: 3243410837684195539, guid: 8373934834f42472cabaef6890a83677, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
