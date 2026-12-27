@@ -14,7 +14,9 @@ public class ItemCollectionService : MonoBehaviour
     private void Awake()
     {
         itemRepository = new PlayerPrefsItemRepository();
-        itemCollection = itemRepository.Load();
+        // 物語は起動のたびに最初から始まるため、取得状況も引き継がない。
+        // 途中から再開できるようにするときは、itemRepository.Load() に替える。
+        itemCollection = new ItemCollection();
     }
 
     public bool CollectItem(int itemId)

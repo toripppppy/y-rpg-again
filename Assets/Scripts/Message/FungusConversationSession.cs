@@ -54,6 +54,15 @@ public sealed class FungusConversationSession
         managePlayerMovement = shouldManageMovement;
     }
 
+    /// <summary>
+    /// Call when the coroutine host is deactivated. Unity stops Run without finishing it,
+    /// so the session must be released here or it can never start again.
+    /// </summary>
+    public void Abandon()
+    {
+        IsRunning = false;
+    }
+
     private IEnumerator Run(string messageKey, Action onFinished)
     {
         flowchart.SendFungusMessage(messageKey);

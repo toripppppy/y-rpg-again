@@ -120,19 +120,41 @@ public class GameSceneTests
     }
 
     [Test]
-    public void アイテムの並びとIDが一致する()
+    public void すべてのアイテムに入手手段が1つずつある()
     {
-        ItemManager manager = All<ItemManager>().Single();
-        Transform parent = manager.transform;
-        Assert.GreaterOrEqual(parent.childCount, manager.numberOfItems, "子オブジェクトが足りない");
-
-        for (int i = 0; i < manager.numberOfItems; i++)
+        ItemCollectionService service = All<ItemCollectionService>().Single();
+        WorldItem[] worldItems = All<WorldItem>().ToArray();
+        foreach (WorldItem item in worldItems)
         {
-            Item item = parent.GetChild(i).GetComponent<Item>();
-            Assert.IsNotNull(item, $"{i}番目の子にItemがない");
-            Assert.AreEqual(i, item.itemId, $"{item.name} のitemIdが並び順と違う");
+            Assert.AreSame(service, PrivateAccess.Get<ItemCollectionService>(item, "itemCollectionService"), PathOf(item));
         }
-        Assert.AreEqual(manager.numberOfItems, All<Item>().Count(), "ItemManagerが管理していないItemがある");
+
+        // マップに置かれたアイテムと、会話からIDを指定して渡すアイテム
+        IEnumerable<int> placed = worldItems.Select(item => PrivateAccess.Get<int>(item, "itemId"));
+        IEnumerable<int> given = All<InvokeMethod>()
+            .Where(c => PrivateAccess.Get<GameObject>(c, "targetObject") == service.gameObject
+                && PrivateAccess.Get<string>(c, "targetMethod") == "CollectItem")
+            .Select(c => PrivateAccess.Get<InvokeMethodParameter[]>(c, "methodParameters").Single().objValue.intValue);
+        int[] ids = placed.Concat(given).ToArray();
+
+        // ItemWindowManagerは0から順番にIDを使うため、抜けがあってはいけない
+        Assert.Greater(service.ItemCount, 0, "アイテムの定義がない");
+        CollectionAssert.AreEquivalent(Enumerable.Range(0, service.ItemCount), ids);
+        foreach (int id in ids) Assert.IsNotNull(service.GetItem(id), $"ID {id} の定義がない");
+    }
+
+    [Test]
+    public void 敵の名前とHPが設定されている()
+    {
+        EnemySetting[] enemies = All<EnemyController>().Select(e => e.GetComponent<EnemySetting>()).ToArray();
+        Assert.Greater(enemies.Length, 0, "検査対象が見つからない");
+        foreach (EnemySetting enemy in enemies)
+        {
+            Assert.IsNotNull(enemy, "EnemySettingのない敵がいる");
+            Assert.IsNotEmpty(enemy.enemyName, PathOf(enemy));
+            Assert.Greater(enemy.startingHp, 0, PathOf(enemy));
+            Assert.Greater(enemy.level, 0, PathOf(enemy));
+        }
     }
 
     // 受け手のないメッセージを (メッセージ名, 説明) で返す

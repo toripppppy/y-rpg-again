@@ -45,6 +45,13 @@ public class MessageTrigger : InteractionTrigger
         onInteract.AddListener(InvokeBlock);
     }
 
+    // 敵は戦闘の終わりに無効化される。待機中のコルーチンが止まるため、会話も終わらせる
+    private void OnDisable()
+    {
+        conversationSession?.Abandon();
+        isTalking = false;
+    }
+
     public void InvokeBlock()
     {
         if (string.IsNullOrEmpty(message))

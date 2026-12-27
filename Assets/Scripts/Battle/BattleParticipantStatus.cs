@@ -31,7 +31,7 @@ public sealed class BattleParticipantStatus
 
     public static int InitialHpForPlayerLevel(int level)
     {
-        // Level-based scaling is not implemented yet; every battle starts at 100 HP.
-        return 100;
+        // 今あるレベルは1と、森の戦闘後の50だけ。その間の成長はまだ決めていない。
+        return level >= 50 ? 300 : 100;
     }
 }
