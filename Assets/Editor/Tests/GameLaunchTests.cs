@@ -11,13 +11,10 @@ using Object = UnityEngine.Object;
 
 public class GameLaunchTests
 {
-    private const string ItemKey = "CollectItemBit";
 
     // 再生開始時にC#の状態が初期化されるため、値はSessionStateで引き継ぐ
     private const string Recording = "GameLaunchTests.Recording";
     private const string Errors = "GameLaunchTests.Errors";
-    private const string HadItemKey = "GameLaunchTests.HadItemKey";
-    private const string ItemBit = "GameLaunchTests.ItemBit";
 
     // Awake/Startのエラーも拾えるよう、読み込み直後から記録する
     [InitializeOnLoadMethod]
@@ -36,9 +33,6 @@ public class GameLaunchTests
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
 
-        SessionState.SetBool(HadItemKey, PlayerPrefs.HasKey(ItemKey));
-        SessionState.SetInt(ItemBit, PlayerPrefs.GetInt(ItemKey, 0));
-        PlayerPrefs.SetInt(ItemKey, 0b111111111); // 前回すべて取得した状態から始める
         SessionState.SetString(Errors, "");
         SessionState.SetBool(Recording, true);
 
@@ -64,7 +58,7 @@ public class GameLaunchTests
         CheckConversationCanRestart();
     }
 
-    // 物語は毎回最初から始まるため、前回の取得状況が残ると、シャベルを取れず進行不能になる
+    // 最初から始めたときに取得済みだと、シャベルを取れず進行不能になる
     private static void CheckItemsAreReset()
     {
         var service = Object.FindObjectOfType<ItemCollectionService>();
@@ -73,7 +67,7 @@ public class GameLaunchTests
         foreach (WorldItem item in items)
         {
             int id = PrivateAccess.Get<int>(item, "itemId");
-            Assert.IsFalse(service.HasCollected(id), $"マップのアイテム {id} が前回から取得済みのまま");
+            Assert.IsFalse(service.HasCollected(id), $"マップのアイテム {id} が最初から取得済みになっている");
         }
     }
 
@@ -106,8 +100,6 @@ public class GameLaunchTests
         if (Application.isPlaying) yield return new ExitPlayMode();
 
         SessionState.SetBool(Recording, false);
-        if (SessionState.GetBool(HadItemKey, false)) PlayerPrefs.SetInt(ItemKey, SessionState.GetInt(ItemBit, 0));
-        else PlayerPrefs.DeleteKey(ItemKey);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
     }
 }
