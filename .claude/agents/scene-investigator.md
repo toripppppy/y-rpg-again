@@ -21,7 +21,7 @@ tools: Read, Grep, Glob, Bash
 | Fungusからのメソッド呼び出し | `InvokeMethod` の `targetMethod` と `targetComponentAssemblyName`、`CallMethod` の `methodName` |
 | ボタンなどのUnityEvent | `m_MethodName` と `m_TargetAssemblyTypeName` |
 | フィールドの設定値 | コンポーネント本体のフィールド名と、プレハブの上書き（`propertyPath: <フィールド名>` と次の `value`） |
-| Fungusのメッセージ | 受け手は `MessageReceived` の `message`。送り手は `MessageTrigger.message`、`onBattleEndMessage`、`MessageUpdater.messageList`、`SendMessage`、C#の `SendFungusMessage` |
+| Fungusのメッセージ | 受け手は `MessageReceived` の `message`。送り手は `MessageTrigger.message`、`onBattleEndMessage`、`TurnDrivenObject` の `changes`（`type: 1` の `message`）、`SendMessage`、C#の `SendFungusMessage` |
 | Flowchartの変数 | `key: <変数名>` と、C#の `Get/Set...Variable("<変数名>")` |
 | 名前での検索 | C#の `GameObject.Find("<名前>")` と `m_Name` |
 

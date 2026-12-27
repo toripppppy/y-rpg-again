@@ -206,6 +206,15 @@ public class GameSaveTests
                 yield return Load();
                 Assert.AreEqual(played, DescribeStory(), $"{block} の後");
             }
+
+            // 2回目のヌシ戦では、1回目に倒したヌシがもう一度現れる
+            Assert.IsNull(GameObject.Find("Nusi_Enemy"));
+            GameObject.Find("Flowchart").GetComponent<Flowchart>().ExecuteBlock("goToNigeria");
+            Time.timeScale = 20f;
+            yield return AdvanceUntil(() => GameObject.Find("BattleCanvas") != null);
+            Assert.AreEqual(31, Object.FindObjectOfType<GameManager>().GetCurrentTurn());
+            Assert.IsNotNull(GameObject.Find("Nusi_Enemy"));
+            Assert.IsNotNull(GameObject.Find("Nusi"));
         }
         finally
         {

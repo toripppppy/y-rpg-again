@@ -14,7 +14,7 @@ argument-hint: "[テストのクラス名またはテスト名]"
 
 ```sh
 scripts/test.sh                      # コンパイル + 全テスト
-scripts/test.sh TurnMessageMapTests  # クラス名・テスト名で絞り込み
+scripts/test.sh SaveCheckpointTests  # クラス名・テスト名で絞り込み
 ```
 
 - 作業中は関係するテストに絞ってよい。**完了と判断する前には、必ず全テストを実行する。**

@@ -32,7 +32,7 @@ lintの設定とビルド用スクリプトはまだありません。
 
 ```sh
 scripts/test.sh                      # コンパイルと全テスト。結果の要約を表示し、成功なら0を返す
-scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込む
+scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込む
 ```
 
 テストは `Assets/Editor/Tests/` にあります。
@@ -75,13 +75,22 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 
 ゲームの開始処理は `GameManager.Start` にあり、ロード後なら状態を復元し、そうでなければ `GameStart` ブロックを実行します。
 
-`onTurnUpdate` を受け取るのは次の3つです。
+`onTurnUpdate` を受け取るのは次の2つです。
 
-- `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかで、解析は `TurnMessageMap` が行います。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
-- `TurnDrivenObjectUpdater`: 物語のキャラの表示、位置、見た目、反応の仕方を、各オブジェクトの `TurnDrivenObject` が持つターンごとの一覧に揃えます。該当がないターンでは何も変えません。
+- `TurnDrivenObjectUpdater`: ターンで変わるキャラやエリアを、各オブジェクトの `TurnDrivenObject` が持つ一覧に揃えます。
 - `MissionManager`: そのターンのミッションを表示します。定義は `Assets/Missions/MissionDictionary.asset` にあります。
 
-出来事の結果としてキャラの状態が変わるときは、Flowchartで書き換えず、`TurnDrivenObject` に書いて `SetTurn` で反映します。Flowchartが動かすのは、会話中の一時的な演出だけです。画面を暗転している間に切り替えたいときは、そこに途中のターン（森の戦闘後の10、ヌシ戦後の22など）を挟みます。
+`TurnDrivenObject` の一覧には、「何ターンから、どうなるか」をターンの順に書きます。要素ごとに種類を選びます。
+
+- `State`: 表示（`active`）、位置、絵、当たり判定に入っただけで反応するか（`fireOnCollision`）
+- `Message`: 話しかけたときにFlowchartへ送るメッセージ。空なら反応しない
+
+守ること:
+
+- 要素は、同じ種類の次の要素まで続きます。`State` と `Message` は互いに影響しません。
+- 使う種類は、必ずターン1から書きます。使わない種類は、シーンに置かれたときの値がずっと使われます。
+- 出来事の結果はこの一覧に書き、`SetTurn` で反映します。Flowchartが動かすのは会話中の一時的な演出だけで、終わるまでに元へ戻します。
+- 暗転している間に切り替えたいときは、そこに途中のターン（森の戦闘後の10、ヌシ戦後の22など）を挟みます。
 
 ### セーブ
 
