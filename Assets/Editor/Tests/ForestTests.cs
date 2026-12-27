@@ -97,7 +97,8 @@ public class ForestTests
             foreach (var tree in PaintedPieces(set).GroupBy(p => (p.kind, p.corner)))
             {
                 count++;
-                string[] missing = kinds[tree.Key.kind].Except(tree.Select(p => p.name)).ToArray();
+                string[] missing = kinds[tree.Key.kind].Except(tree.Select(p => p.name))
+                    .Where(name => !IsHiddenByWall(tree.Key.corner, name, kinds[tree.Key.kind])).ToArray();
                 if (missing.Length > 0)
                     broken.Add($"{set} {tree.Key.kind} 左上{tree.Key.corner} 不足: {string.Join(", ", missing)}");
             }
@@ -155,6 +156,26 @@ public class ForestTests
         return GameObject.Find("TreeGrid/" + name).GetComponent<Tilemap>();
     }
 
+    // 南の壁の裏に根がある木は、壁（角の木では東西の壁も）に隠れる部分を塗らない
+    private bool IsHiddenByWall(Vector3Int corner, string name, string[] pieces)
+    {
+        int height = pieces.Max(piece => CornerOffset(PieceName.Match(piece)).y) + 1;
+        Vector3 root = PieceCenter(corner + Vector3Int.down * (height - 1));
+        Vector3 center = PieceCenter(corner - CornerOffset(PieceName.Match(name)));
+        return root.y < Forest.yMin && ground.HasTile(ground.WorldToCell(center));
+    }
+
+    private static Vector3 PieceCenter(Vector3Int cell)
+    {
+        return FindTreeMap("BackLeaves").GetCellCenterWorld(cell);
+    }
+
+    // タイルのマスから、木の左上のマスまでの差
+    private static Vector3Int CornerOffset(Match piece)
+    {
+        return new Vector3Int(-int.Parse(piece.Groups[3].Value), int.Parse(piece.Groups[2].Value), 0);
+    }
+
     // 木の種類ごとに、1本を作るのに必要なタイルの名前
     private static Dictionary<string, string[]> PiecesByKind()
     {
@@ -176,8 +197,7 @@ public class ForestTests
                 string name = map.GetTile(cell).name;
                 Match match = PieceName.Match(name);
                 Assert.IsTrue(match.Success, $"{map.name} {cell} に木以外のタイル {name} がある");
-                var offset = new Vector3Int(-int.Parse(match.Groups[3].Value), int.Parse(match.Groups[2].Value), 0);
-                pieces.Add((match.Groups[1].Value, cell + offset, name));
+                pieces.Add((match.Groups[1].Value, cell + CornerOffset(match), name));
             }
         }
         return pieces;
