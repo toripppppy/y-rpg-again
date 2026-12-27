@@ -2204,6 +2204,98 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TreeSmall_Leaves
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 96
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: -0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a78593a26a0417969a400c6c0f3e5798
+      internalID: 910000001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreeSmall_Trunk
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 66
+        width: 80
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -23, y: -15}
+        - {x: -23, y: 13}
+        - {x: 23, y: 13}
+        - {x: 23, y: -15}
+      tessellationDetail: 0
+      bones: []
+      spriteID: be3142f8b24986e1554b2497bf9b16d9
+      internalID: 910000002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreeBig_Leaves
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 332
+        width: 127
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49606299, y: -0.1981982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c44480bb1a9295a0c6a80919610ba1d5
+      internalID: 910000003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreeBig_Trunk
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 288
+        width: 127
+        height: 48
+      alignment: 9
+      pivot: {x: 0.49606299, y: 0.45833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -28.5, y: -20}
+        - {x: -28.5, y: 14}
+        - {x: 27.5, y: 14}
+        - {x: 27.5, y: -20}
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb0a86a03647ebb2544a7d25eeb98de8
+      internalID: 910000004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -2315,6 +2407,10 @@ TextureImporter:
       DeepForest-B_97: 1489957085
       DeepForest-B_98: -474489751
       DeepForest-B_99: 1339434251
+      TreeSmall_Leaves: 910000001
+      TreeSmall_Trunk: 910000002
+      TreeBig_Leaves: 910000003
+      TreeBig_Trunk: 910000004
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
