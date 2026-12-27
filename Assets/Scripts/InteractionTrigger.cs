@@ -35,7 +35,7 @@ public class InteractionTrigger : MonoBehaviour
         {
             // クリックでイベントを発動
             // fireOnCollision == trueの時、自動的に発動
-            if (Input.GetMouseButtonDown(0) || fireOnCollision)
+            if ((Input.GetMouseButtonDown(0) && !ManualSaveMenu.CapturesClick) || fireOnCollision)
             {
                 EventStarting?.Invoke();
                 onInteract.Invoke();

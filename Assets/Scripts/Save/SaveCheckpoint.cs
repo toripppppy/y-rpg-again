@@ -11,6 +11,8 @@ public sealed class SaveCheckpoint
 
     private GameSaveData beforeEvent;
     private bool inEvent;
+
+    public bool InEvent => inEvent;
     private int idleFrames;
 
     /// <summary>

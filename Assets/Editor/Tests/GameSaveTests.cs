@@ -84,6 +84,27 @@ public class GameSaveTests
             yield return Load();
             AssertRestored(Object.FindObjectOfType<GameStateService>(), talking);
 
+            // メニューを開くとゲームが止まり、ボタンで保存とロードができる
+            var menu = Object.FindObjectOfType<ManualSaveMenu>();
+            Click(menu, "openButton");
+            yield return null;
+            Assert.AreEqual(0f, Time.timeScale);
+            Assert.IsTrue(ManualSaveMenu.CapturesClick);
+            Assert.IsTrue(Object.FindObjectsOfType<DialogInput>(true).All(i => !i.enabled), "会話が送られてしまう");
+            File.Delete(path);
+            Click(menu, "saveButton");
+            Assert.IsTrue(GameSaveService.Repository.Exists);
+            Click(menu, "closeButton");
+            yield return null;
+            Assert.AreEqual(1f, Time.timeScale);
+            Assert.IsTrue(Object.FindObjectsOfType<DialogInput>(true).All(i => i.enabled), "会話を送れない");
+            Click(menu, "openButton");
+            Click(menu, "loadButton");
+            while (menu != null) yield return null;
+            for (int i = 0; i < 5; i++) yield return null;
+            Assert.AreEqual(1f, Time.timeScale, "ロードした後もゲームが止まっている");
+            AssertRestored(Object.FindObjectOfType<GameStateService>(), talking);
+
             // 戦闘中は、攻撃のタイミング待ちで何も実行中でなくても、敵と接触する直前の状態を保存する
             Object.FindObjectsOfType<EnemyController>().Single(e => e.name == "Reaper").Encountered();
             yield return AdvanceUntil(() => MenuDialog.ActiveMenuDialog != null
@@ -130,6 +151,13 @@ public class GameSaveTests
         Assert.IsTrue(before.TryLoad(out string message), message);
         while (before != null) yield return null;
         for (int i = 0; i < 5; i++) yield return null;
+    }
+
+    private static void Click(ManualSaveMenu menu, string button)
+    {
+        var target = PrivateAccess.Get<UnityEngine.UI.Button>(menu, button);
+        Assert.IsTrue(target.interactable, button);
+        target.onClick.Invoke();
     }
 
     private static GameSaveData SaveAndRead()

@@ -89,7 +89,7 @@ public sealed class GameSaveService : MonoBehaviour
             return false;
         }
 
-        message = "セーブしました";
+        message = checkpoint.InEvent ? "セーブしました（いまの出来事が始まる前に戻ります）" : "セーブしました";
         return true;
     }
 
