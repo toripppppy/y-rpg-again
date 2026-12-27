@@ -40,7 +40,7 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 - 単体テスト: 計算や書式解析など、C#だけで完結する処理
 - `GameSceneTests`: `Game.unity` の設定ミス（メッセージの受け手、Fungusから呼ぶメソッド、アイテムIDなど）
 - `GameLaunchTests`: 実際にゲームを起動し、数秒間エラーが出ないこと
-- `GameSaveTests`: 実際に起動し、待機中・会話中・戦闘中のセーブとロードで状態が戻ること
+- `GameSaveTests`: 実際に起動し、待機中・会話中・戦闘中のセーブとロードで状態が戻ること。主な出来事を実際に進め、その後のセーブとロードで見た目が変わらないこと
 
 守ること:
 
@@ -75,10 +75,13 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 
 ゲームの開始処理は `GameManager.Start` にあり、ロード後なら状態を復元し、そうでなければ `GameStart` ブロックを実行します。
 
-`onTurnUpdate` を受け取るのは次の2つです。
+`onTurnUpdate` を受け取るのは次の3つです。
 
 - `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかで、解析は `TurnMessageMap` が行います。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
+- `TurnDrivenObjectUpdater`: 物語のキャラの表示、位置、見た目、反応の仕方を、各オブジェクトの `TurnDrivenObject` が持つターンごとの一覧に揃えます。該当がないターンでは何も変えません。
 - `MissionManager`: そのターンのミッションを表示します。定義は `Assets/Missions/MissionDictionary.asset` にあります。
+
+出来事の結果としてキャラの状態が変わるときは、Flowchartで書き換えず、`TurnDrivenObject` に書いて `SetTurn` で反映します。Flowchartが動かすのは、会話中の一時的な演出だけです。画面を暗転している間に切り替えたいときは、そこに途中のターン（森の戦闘後の10、ヌシ戦後の22など）を挟みます。
 
 ### セーブ
 
@@ -87,7 +90,7 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 - `GameSaveData`: 保存する値だけを持つ。項目の意味を変えたら `CurrentVersion` を上げる
 - `SaveCheckpoint`: 保存の規則。イベント中（ブロックの実行、選択肢、戦闘）に保存したら、そのイベントが始まる直前の状態を使う
 - `GameStateService`: 各所から状態を集め、各所へ戻す
-- `StoryObjectRegistry`: Flowchartが表示、位置、見た目を変えるオブジェクトの登録簿。対象を増やしたらシーンの `GameSave` に登録する（漏れは `GameSceneTests` が検出する）
+- `OptionalEnemyRegistry`: 倒すかどうかがプレイヤー次第で、ターンから決まらない敵の登録簿
 - `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード
 - `ManualSaveMenu`: メニュー。`CapturesClick` がtrueの間、会話、インタラクト、攻撃はクリックを無視する
 
