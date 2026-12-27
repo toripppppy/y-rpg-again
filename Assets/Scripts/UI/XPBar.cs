@@ -1,8 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class XPBar : MonoBehaviour
-{
+public class XPBar : MonoBehaviour {
     public int level;
     public int currentXp;
     public int maxXp;
@@ -10,19 +9,21 @@ public class XPBar : MonoBehaviour
     private SliderManager sliderManager;
     private TMP_Text lvText;
 
-    void Start()
-    {
+    void Start() {
         sliderManager = GetComponentInChildren<SliderManager>();
         lvText = GetComponentInChildren<TMP_Text>();
+
+        sliderManager.SetMaxValue(10);
     }
 
-    void Update()
+    // 10.5のように少数で指定してXPバーを調整できる
+    public void UpdateLv(float lv)
     {
-        // レベルの表示を更新
-        lvText.text = $"Lv.{level}";
+        int lv_int = Mathf.FloorToInt(lv);
+        float lv_r = lv - lv_int;
 
-        // Sliderを更新
-        sliderManager.SetMaxValue(maxXp);
-        sliderManager.SetValue(currentXp);
+        lvText.text = $"Lv.{lv_int}";
+        sliderManager.SetValue(Mathf.FloorToInt(lv_r * 10));
+
     }
 }

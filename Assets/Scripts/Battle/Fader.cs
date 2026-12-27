@@ -1,10 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
 
-public class Fader : MonoBehaviour
-{
+public class Fader : MonoBehaviour {
     public float waitDuration;
     public float speed;
 
@@ -17,33 +14,40 @@ public class Fader : MonoBehaviour
     public float t;
     public AnimationCurve curve;
 
-    // Update is called once per frame
-    void FixedUpdate()
+    private Image image;
+
+    void Start()
     {
+        image = GetComponent<Image>();
+    }
+
+    // Update is called once per frame
+    void FixedUpdate() {
         if (startFade) {
             t += speed * 0.005f;
-
-            if (t >= 1f)
-            {
+            if (t >= 1f) {
                 startFade = false;
             }
-
-            ChangeColorOfGameObject(gameObject, Color.Lerp(startColor,endColor,curve.Evaluate(t)));
+            ChangeColorOfGameObject(Color.Lerp(startColor,endColor,curve.Evaluate(t)));
         }
     }
 
-    public void InvokeFade()
-    {
-        Invoke("StartFade", waitDuration);
+    public void InvokeFade(float duration) {
+        Invoke("StartFade", duration);
     }
 
     private void StartFade() {
         startFade = true;
     }
 
-    private void ChangeColorOfGameObject(GameObject targetObject, Color color)
+    private void ChangeColorOfGameObject(Color color) {
+        image.color = color;
+    }
+
+    public void Init()
     {
-    //入力されたオブジェクトのRendererを全て取得し、さらにそのRendererに設定されている全Materialの色を変える
-        targetObject.GetComponent<Image>().color = color;
+        ChangeColorOfGameObject(startColor);
+        startFade = false;
+        t = 0f;
     }
 }
