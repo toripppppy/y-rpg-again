@@ -469,86 +469,6 @@ PrefabInstance:
       propertyPath: spriteRenderer
       value: 
       objectReference: {fileID: 437067638}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: message
-      value: reception
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: dontstop
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: doCallback
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: multipleMessages
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _setTypeToNPCAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0].turn
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1].turn
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2].turn
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0].message
-      value: reception
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1].message
-      value: reception2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2].message
-      value: reception2
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -617,77 +537,121 @@ PrefabInstance:
       propertyPath: m_Size.y
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+      propertyPath: message
+      value: reception
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: message
+      value: reception
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: dontstop
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: doCallback
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
       propertyPath: interactable
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+    - target: {fileID: 0}
+      propertyPath: multipleMessages
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+    - target: {fileID: 0}
+      propertyPath: _setTypeToNPCAfterTalk
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+    - target: {fileID: 0}
+      propertyPath: messageList.Array.size
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: StartTalk
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: NPCController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
+    - target: {fileID: 0}
+      propertyPath: _enableCanMoveAfterTalk
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: reception[1:4]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: reception2[5]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: reception4[23]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: reception5[25]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[0].turn
       value: 3
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[1].turn
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
+      propertyPath: messageList.Array.data[2].turn
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[0].message
       value: reception
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[1].message
       value: reception2
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: messageList.Array.data[2].message
+      value: reception2
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartTalk
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NPCController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -748,34 +712,6 @@ PrefabInstance:
     - target: {fileID: 875756675914614279, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Enabled
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
@@ -841,32 +777,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: Worker
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: worker1[13]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: worker2[15]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1198,6 +1138,54 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.9856491, y: 0.8714378}
   m_EdgeRadius: 0
+--- !u!114 &79914425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79914407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 25
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: knowledji1
+  - type: 1
+    firstTurn: 26
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 27
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: knowledji2
+  - type: 1
+    firstTurn: 29
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1001 &80162068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5584,62 +5572,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1014261638}
     m_Modifications:
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: message
-      value: pachi
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: multipleMessages
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0].turn
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1].turn
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0].message
-      value: pachi
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1].message
-      value: pachi2
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -5700,43 +5632,63 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pachi
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
+    - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+      propertyPath: message
+      value: pachi-other
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: message
+      value: pachi
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
+      propertyPath: _talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: multipleMessages
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.size
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: pachi[5]
+    - target: {fileID: 0}
+      propertyPath: _enableCanMoveAfterTalk
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: pachi2[7]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: pachi3[11:100]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: pachi-other[1:4]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[0].turn
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[1].turn
       value: 7
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[0].message
       value: pachi
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+    - target: {fileID: 0}
       propertyPath: messageList.Array.data[1].message
       value: pachi2
       objectReference: {fileID: 0}
@@ -5956,20 +5908,13 @@ PrefabInstance:
       propertyPath: area.subtitle
       value: "- \u53CB\u60C5\u306E\u6CC9 -"
       objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: enterERoom[27]
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
+--- !u!1 &446646561 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 301335084432767339, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
+  m_PrefabInstance: {fileID: 446646560}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &451908261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -6309,26 +6254,6 @@ PrefabInstance:
     - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
@@ -38029,34 +37954,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -38145,32 +38042,36 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: nanasi1[27]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: worker2[15]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -38464,34 +38365,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -38556,33 +38429,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: Nusi
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: gatekeeper1[19]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: worker2[15]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -38907,6 +38784,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fb867d2049d41f597aefdd6b19f598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &665004930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665004919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 19
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: gatekeeper1
+  - type: 1
+    firstTurn: 21
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 29
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: gatekeeper1
+  - type: 1
+    firstTurn: 31
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1 &674210699
 GameObject:
   m_ObjectHideFlags: 0
@@ -40032,6 +39957,13 @@ MonoBehaviour:
     sprite: {fileID: 0}
     fireOnCollision: 0
     message: 
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
   - type: 0
     firstTurn: 13
     active: 1
@@ -40039,10 +39971,45 @@ MonoBehaviour:
     sprite: {fileID: 0}
     fireOnCollision: 1
     message: 
+  - type: 1
+    firstTurn: 13
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: worker1
   - type: 0
     firstTurn: 15
     active: 1
     position: {x: -20.45, y: 26.58}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 15
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: worker2
+  - type: 1
+    firstTurn: 17
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: worker3
+  - type: 1
+    firstTurn: 19
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: worker4
+  - type: 1
+    firstTurn: 21
+    active: 1
+    position: {x: 0, y: 0}
     sprite: {fileID: 0}
     fireOnCollision: 0
     message: 
@@ -42448,10 +42415,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sato
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: message
       value: sato
@@ -42500,6 +42463,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 28257495}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &878990197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878990190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: reception
+  - type: 1
+    firstTurn: 5
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: reception2
+  - type: 1
+    firstTurn: 7
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 23
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: reception4
+  - type: 1
+    firstTurn: 25
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: reception5
+  - type: 1
+    firstTurn: 26
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1 &890205727
 GameObject:
   m_ObjectHideFlags: 0
@@ -45462,34 +45480,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -45570,36 +45560,40 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: gatekeeper1[19]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: worker2[15]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: interactable
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -46062,6 +46056,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
+      propertyPath: message
+      value: cannotGoToFloor2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -46069,40 +46067,75 @@ PrefabInstance:
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: cannotGoToFloor2[1:10]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: goToFloor2FirstTime[11]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: goToFloor2[13:22]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: cannotGoToFloor2_2[23]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[4]
-      value: cannotGoToFloor2_3[25]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[5]
-      value: goToFloor2[27:100]
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
+--- !u!1 &1173245519 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 301335084432767339, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
+  m_PrefabInstance: {fileID: 1173245518}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1173245520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173245519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotGoToFloor2
+  - type: 1
+    firstTurn: 11
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: goToFloor2FirstTime
+  - type: 1
+    firstTurn: 13
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: goToFloor2
+  - type: 1
+    firstTurn: 23
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotGoToFloor2_2
+  - type: 1
+    firstTurn: 25
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotGoToFloor2_3
+  - type: 1
+    firstTurn: 26
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 27
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: goToFloor2
 --- !u!4 &1181411862 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -47047,7 +47080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: message
-      value: 
+      value: cannotEnterSRoom
       objectReference: {fileID: 0}
     - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: flowchart
@@ -47056,46 +47089,6 @@ PrefabInstance:
     - target: {fileID: 1690936031038579364, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: m_Enabled
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: cannotEnterSRoom[1:6]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: enterSRoom[7]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: cannotEnterSRoom2[23]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: cannotEnterSRoom3[25]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0].turn
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[1].turn
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0].message
-      value: enterSRoom
-      objectReference: {fileID: 0}
-    - target: {fileID: 3124982104124291230, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[1].message
-      value: enterSRoom
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
@@ -47442,10 +47435,6 @@ PrefabInstance:
     - target: {fileID: 2094827918355497756, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Name
       value: TATanaka
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: message
@@ -48347,17 +48336,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1327413427}
   m_CullTransparentMesh: 1
---- !u!114 &1327736905 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-  m_PrefabInstance: {fileID: 2094827918499508345}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 173300010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43dfaf4207fbe4a808e9923a6756bfa4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1335208674
 GameObject:
   m_ObjectHideFlags: 0
@@ -49176,34 +49154,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -49280,32 +49230,36 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 3241bef053c0c43eeb90c4c1263bf4e4, type: 3}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: knowledji1[25]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: knowledji2[27]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -56929,34 +56883,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -57025,8 +56951,32 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -57999,6 +57949,34 @@ MonoBehaviour:
     sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
     fireOnCollision: 0
     message: 
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: pachi-other
+  - type: 1
+    firstTurn: 5
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: pachi
+  - type: 1
+    firstTurn: 7
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: pachi2
+  - type: 1
+    firstTurn: 8
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
   - type: 0
     firstTurn: 10
     active: 1
@@ -58006,6 +57984,13 @@ MonoBehaviour:
     sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
     fireOnCollision: 0
     message: 
+  - type: 1
+    firstTurn: 11
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: pachi3
   - type: 0
     firstTurn: 22
     active: 0
@@ -90915,6 +90900,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 301335084432767338, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
   m_PrefabInstance: {fileID: 1221503435}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1780779724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 227336730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotEnterSRoom
+  - type: 1
+    firstTurn: 7
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: enterSRoom
+  - type: 1
+    firstTurn: 8
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 23
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotEnterSRoom2
+  - type: 1
+    firstTurn: 25
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: cannotEnterSRoom3
+  - type: 1
+    firstTurn: 26
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1001 &1788618823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91200,10 +91240,6 @@ PrefabInstance:
     - target: {fileID: 2094827918355497756, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Name
       value: TA1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: message
@@ -97762,78 +97798,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 924362132}
     m_Modifications:
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: message
-      value: mosscama
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canActivate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: singleMessage
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: FireOnCollision
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _fireOnCollision
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: multipleMessages
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: interactionTrigger
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _setTypeToNPCAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -97894,46 +97858,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mosscama
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: interactable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: StartTalk
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: NPCController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: message
       value: mosscama
@@ -97941,6 +97865,110 @@ PrefabInstance:
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: message
+      value: mosscama
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: canActivate
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: interactable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: singleMessage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: FireOnCollision
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _fireOnCollision
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: multipleMessages
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: interactionTrigger
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _setTypeToNPCAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: messageList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _enableCanMoveAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartTalk
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NPCController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -98963,6 +98991,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 301335084432767338, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
   m_PrefabInstance: {fileID: 446646560}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2030416464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446646561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changes:
+  - type: 1
+    firstTurn: 1
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 1
+    firstTurn: 27
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: enterERoom
+  - type: 1
+    firstTurn: 29
+    active: 1
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1001 &2038914299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -119975,34 +120037,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -120067,30 +120101,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GateKeeper
       objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[0]
-      value: gatekeeper1[19,29]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[1]
-      value: worker2[15]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[2]
-      value: worker3[17]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.data[3]
-      value: worker4[19]
-      objectReference: {fileID: 0}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: isEnemy
       value: 0
@@ -120102,6 +120112,34 @@ PrefabInstance:
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: dontChangeCanMove
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -121482,70 +121520,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 924362132}
     m_Modifications:
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1139731380}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: isEnemy
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: message
-      value: nato
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: typeEnum
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _talkable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: flowchart
-      value: 
-      objectReference: {fileID: 600660564}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: canActivate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: multipleMessages
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: interactionTrigger
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _setTypeToNPCAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: _enableCanMoveAfterTalk
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -121618,22 +121592,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NATO
       objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: interactable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2424384240678872275, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: fireOnCollision
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-      propertyPath: messageTrigger
-      value: 
-      objectReference: {fileID: 1327736905}
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: message
       value: nato
@@ -121641,6 +121599,74 @@ PrefabInstance:
     - target: {fileID: 5712974382996569100, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: fireOnCollision
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1139731380}
+    - target: {fileID: 0}
+      propertyPath: canTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: isEnemy
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: message
+      value: nato
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: typeEnum
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _talkable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: flowchart
+      value: 
+      objectReference: {fileID: 600660564}
+    - target: {fileID: 0}
+      propertyPath: canActivate
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: interactable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: fireOnCollision
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: multipleMessages
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: interactionTrigger
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _setTypeToNPCAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: enableCanMoveAfterTalk
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: messageList.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: _enableCanMoveAfterTalk
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}

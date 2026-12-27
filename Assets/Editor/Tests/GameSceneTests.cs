@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Fungus;
 using NUnit.Framework;
 using UnityEditor;
@@ -15,9 +14,6 @@ using Object = UnityEngine.Object;
 public class GameSceneTests
 {
     private const string ScenePath = "Assets/Scenes/Game.unity";
-
-    // 既知の不具合候補。直したらここと下のIgnoreを外す
-    private static readonly string[] KnownMissingMessages = { "nanasi1" };
 
     private Scene scene;
 
@@ -325,36 +321,9 @@ public class GameSceneTests
     }
 
     [Test]
-    public void ターン別メッセージの書式が正しい()
-    {
-        var errors = new List<string>();
-        int count = 0;
-        foreach (var updater in All<MessageUpdater>())
-        {
-            foreach (string text in updater.messageList)
-            {
-                count++;
-                Match match = Regex.Match(text, @"^[^\[\]]+\[(?:\d+|(\d+):(\d+)|\d+(?:,\d+)+)\]$");
-                bool reversed = match.Groups[1].Success
-                    && int.Parse(match.Groups[1].Value) > int.Parse(match.Groups[2].Value);
-                if (!match.Success || reversed) errors.Add($"{PathOf(updater)}: '{text}'");
-            }
-        }
-        Assert.Greater(count, 0, "検査対象が見つからない");
-        AssertNoErrors(errors);
-    }
-
-    [Test]
     public void 送るメッセージに受け手がある()
     {
-        AssertNoErrors(MissingReceivers().Where(e => !KnownMissingMessages.Contains(e.Key)).Select(e => e.Value));
-    }
-
-    [Test]
-    [Ignore("既知の不具合候補: ターン27のnanasi1を受け取るイベントがない。修正するか要判断")]
-    public void 送るメッセージに受け手がある_既知の候補()
-    {
-        AssertNoErrors(MissingReceivers().Select(e => e.Value));
+        AssertNoErrors(MissingReceivers());
     }
 
     [Test]
@@ -427,12 +396,11 @@ public class GameSceneTests
         }
     }
 
-    // 受け手のないメッセージを (メッセージ名, 説明) で返す
-    private List<KeyValuePair<string, string>> MissingReceivers()
+    private List<string> MissingReceivers()
     {
         var story = ReceivedMessages("Flowchart");
         var battle = ReceivedMessages("BattleFlowchart");
-        var missing = new List<KeyValuePair<string, string>>();
+        var missing = new List<string>();
         int count = 0;
 
         void Check(ICollection<string> receivers, string message, Component sender)
@@ -441,7 +409,7 @@ public class GameSceneTests
             count++;
             if (!receivers.Contains(message))
             {
-                missing.Add(new KeyValuePair<string, string>(message, $"{PathOf(sender)}: '{message}' の受け手がない"));
+                missing.Add($"{PathOf(sender)}: '{message}' の受け手がない");
             }
         }
 
@@ -457,9 +425,10 @@ public class GameSceneTests
                 Check(story, trigger.message, trigger);
             }
         }
-        foreach (var updater in All<MessageUpdater>())
+        foreach (var target in All<TurnDrivenObject>())
         {
-            foreach (string text in updater.messageList) Check(story, text.Split('[')[0], updater);
+            foreach (TurnChange change in target.Changes.Where(c => c.type == TurnChange.Type.Message))
+                Check(story, change.message, target);
         }
 
         Assert.Greater(count, 0, "検査対象が見つからない");
