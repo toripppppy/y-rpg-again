@@ -1,49 +1,27 @@
+using System.Collections;
 using Fungus;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
+    private const string FirstBlock = "GameStart";
 
     [SerializeField] private Flowchart flowchart;
     [SerializeField] private int turn;
 
     public UnityEvent onTurnUpdate = new UnityEvent();
 
-    private GameObject player;
-
-    void Start()
+    private IEnumerator Start()
     {
-        // 起動するたびにゲームをリスタート
-        // 初期化後のみturn == 0になるため、turnで初期化されているかどうかを判断
-        if (flowchart.GetIntegerVariable("turn") != 0)
-        {
-            GameObject.Find("SaveMenu").GetComponent<SaveMenu>().Restart();
-        }
-        
-        player = GameObject.Find("Player");
+        // Flowchartのコマンドや各部品がStartで準備を終えるのを待つ
+        yield return null;
+        flowchart.ExecuteBlock(FirstBlock);
     }
 
     public int GetCurrentTurn()
     {
         return turn;
-    }
-
-    public void OnSave()
-    {
-        flowchart.SetFloatVariable("player_x", player.transform.position.x);
-        flowchart.SetFloatVariable("player_y", player.transform.position.y);
-    }
-
-    public void OnLoad()
-    {
-        float x = flowchart.GetFloatVariable("player_x");
-        float y = flowchart.GetFloatVariable("player_y");
-
-        player.transform.position = new Vector3(x, y);
-
-        // ロード時にも一度ターン更新イベントを発生させる
-        ChangeTurn(flowchart.GetIntegerVariable("turn"));
     }
 
     public void SendFungusMessage(string message)

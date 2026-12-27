@@ -48,7 +48,6 @@ public class GameSceneTests
     [TestCase("Items")]
     [TestCase("MainUICanvas")]
     [TestCase("InputField")]
-    [TestCase("SaveMenu", Ignore = "既知の不具合候補: 無効になっているため、ShowMainUIコマンドが何もしない。意図的か要確認")]
     public void スクリプトが名前で探すオブジェクトがある(string name)
     {
         Assert.IsNotNull(GameObject.Find(name), $"有効な '{name}' がシーンにない");

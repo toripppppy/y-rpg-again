@@ -11,7 +11,6 @@ using Object = UnityEngine.Object;
 
 public class GameLaunchTests
 {
-    private const string TestSaveKey = "y_rpg_launch_test";
     private const string ItemKey = "CollectItemBit";
 
     // 再生開始時にC#の状態が初期化されるため、値はSessionStateで引き継ぐ
@@ -37,11 +36,6 @@ public class GameLaunchTests
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
 
-        // 実際のセーブデータを読み書き・削除しないよう、テスト専用のキーに替える（シーンは保存しない）
-        var saveMenu = new SerializedObject(FindSaveMenu());
-        saveMenu.FindProperty("saveDataKey").stringValue = TestSaveKey;
-        saveMenu.ApplyModifiedPropertiesWithoutUndo();
-
         SessionState.SetBool(HadItemKey, PlayerPrefs.HasKey(ItemKey));
         SessionState.SetInt(ItemBit, PlayerPrefs.GetInt(ItemKey, 0));
         PlayerPrefs.SetInt(ItemKey, 0b111111111); // 前回すべて取得した状態から始める
@@ -51,13 +45,13 @@ public class GameLaunchTests
         yield return new EnterPlayMode();
 
         Assert.IsTrue(Application.isPlaying);
-        Assert.AreEqual(TestSaveKey, PrivateAccess.Get<string>(FindSaveMenu(), "saveDataKey"));
 
         float end = Time.realtimeSinceStartup + 3f;
         int startFrame = Time.frameCount;
         while (Time.realtimeSinceStartup < end) yield return null;
 
         Assert.Greater(Time.frameCount, startFrame + 10, "ゲームが進んでいない");
+        Assert.AreEqual(1, Object.FindObjectOfType<GameManager>().GetCurrentTurn(), "物語が始まっていない");
 
         string errors = SessionState.GetString(Errors, "");
         Assert.IsEmpty(errors, errors);
@@ -106,21 +100,12 @@ public class GameLaunchTests
         player.SetActive(wasActive);
     }
 
-    // SaveMenuは無効になっていることがあるため、無効なものも含めて探す
-    private static SaveMenu FindSaveMenu()
-    {
-        SaveMenu saveMenu = Object.FindObjectOfType<SaveMenu>(true);
-        Assert.IsNotNull(saveMenu, "SaveMenuが見つからない");
-        return saveMenu;
-    }
-
     [UnityTearDown]
     public IEnumerator TearDown()
     {
         if (Application.isPlaying) yield return new ExitPlayMode();
 
         SessionState.SetBool(Recording, false);
-        SaveManager.Delete(TestSaveKey);
         if (SessionState.GetBool(HadItemKey, false)) PlayerPrefs.SetInt(ItemKey, SessionState.GetInt(ItemBit, 0));
         else PlayerPrefs.DeleteKey(ItemKey);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

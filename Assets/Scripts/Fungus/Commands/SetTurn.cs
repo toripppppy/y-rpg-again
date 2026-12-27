@@ -17,8 +17,6 @@ namespace Fungus
     {
         [SerializeField]protected AnyVariableAndDataPair anyVar = new AnyVariableAndDataPair();
 
-        [SerializeField]protected bool isSavePoint = true;
-
         protected GameManager gameManager;
 
         private void Start() {
@@ -36,15 +34,6 @@ namespace Fungus
             print($"-- Turn {turn} --");
 
             gameManager.ChangeTurn(turn);
-            gameManager.OnSave();
-
-            // セーブポイントを作成
-            if (isSavePoint)
-            {
-                var saveManager = FungusManager.Instance.SaveManager;
-                saveManager.AddSavePoint($"Turn_{turn}", $"Start of Turn {turn}");
-            }
-
             Continue();
         }
 
