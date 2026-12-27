@@ -1,15 +1,20 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using System.Threading.Tasks;
 
-public class CameraController : MonoBehaviour
-{
-    private bool opening = true;
+public class CameraController : MonoBehaviour {
 
-    void Update()
+    [SerializeField] private float cameraSize;
+
+    private bool opening;
+    private Camera _camera;
+
+    void Start()
     {
-        if (opening) ShowMap();
+        _camera = GetComponent<Camera>();
+        SetCameraSize(cameraSize);
+    }
+
+    void FixedUpdate() {
+        if (opening) ScrollMap();
     }
 
     public void FollowObject(GameObject targetObject)
@@ -17,20 +22,30 @@ public class CameraController : MonoBehaviour
         // オブジェクトを追従させる
         transform.parent = targetObject.transform;
         transform.localPosition = new Vector3(0, 0, -10);
+        SetCameraSize(cameraSize);
     }
 
-    public void StopOpening()
+    void ScrollMap()
+    {
+        if (transform.position.y >= 3.0f) {
+            StopScroll();
+        }
+
+        transform.position += new Vector3(0.0f, 0.007f, 0.0f);
+    }
+
+    public void StartScroll()
+    {
+        opening = true;
+    }
+
+    public void StopScroll()
     {
         opening = false;
     }
 
-    void ShowMap()
+    void SetCameraSize(float size)
     {
-        if (transform.position.y >= 3.0f)
-        {
-            StopOpening();
-        }   
-
-        transform.position += new Vector3(0.0f, 0.001f, 0.0f);
+        _camera.orthographicSize = size;
     }
 }
