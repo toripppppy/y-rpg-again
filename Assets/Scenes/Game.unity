@@ -594,36 +594,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 0}
-      propertyPath: messageList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
       propertyPath: _enableCanMoveAfterTalk
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[0].turn
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[1].turn
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[2].turn
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[0].message
-      value: reception
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[1].message
-      value: reception2
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[2].message
-      value: reception2
       objectReference: {fileID: 0}
     - target: {fileID: 0}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
@@ -5669,28 +5641,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 0}
-      propertyPath: messageList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
       propertyPath: _enableCanMoveAfterTalk
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[0].turn
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[1].turn
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[0].message
-      value: pachi
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.data[1].message
-      value: pachi2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2094827918355497744, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -46837,18 +46789,6 @@ PrefabInstance:
     - target: {fileID: 301335084432767341, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: sendEnterMessage
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 301335084432767341, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 301335084432767341, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0].turn
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 301335084432767341, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
-      propertyPath: messageList.Array.data[0].message
-      value: enterSRoom
       objectReference: {fileID: 0}
     - target: {fileID: 301335084432767343, guid: d24c6d558d7bb458189145bf6ee638ca, type: 3}
       propertyPath: m_Size.x
@@ -97935,10 +97875,6 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 0}
-      propertyPath: messageList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
       propertyPath: _enableCanMoveAfterTalk
       value: 1
       objectReference: {fileID: 0}
@@ -121659,10 +121595,6 @@ PrefabInstance:
     - target: {fileID: 0}
       propertyPath: enableCanMoveAfterTalk
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: messageList.Array.size
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 0}
       propertyPath: _enableCanMoveAfterTalk
