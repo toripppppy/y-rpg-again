@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Fungus;
 using NUnit.Framework;
 using UnityEditor;
@@ -14,6 +15,10 @@ public class ForestTests
     private static readonly Rect Forest = Rect.MinMaxRect(-20f, -7f, -12f, 5f);
     private static readonly Vector2 Entrance = new Vector2(-14f, -9f);
     private const float Step = 0.25f;
+
+    // 木は32x32のタイルを組み合わせて表す。重なる木は、奥（Back）と手前（Front）の組に塗り分ける
+    private static readonly string[] Sets = { "Back", "Front" };
+    private static readonly Regex PieceName = new Regex(@"^(Tree\w+)_r(\d+)_c(\d+)$");
 
     private Tilemap ground;
     private CapsuleCollider2D body;
@@ -49,6 +54,13 @@ public class ForestTests
         tiles.usedByComposite = true;
         outline.GenerateGeometry();
         rebuiltPaths = PathsOf(outline);
+
+        foreach (string set in Sets)
+        {
+            var trunks = FindTreeMap(set + "Trunk").GetComponent<TilemapCollider2D>();
+            trunks.ProcessTilemapChanges();
+            Assert.Greater(trunks.shapeCount, 0, set + "Trunk の当たり判定が作られていない");
+        }
     }
 
     [Test]
@@ -75,12 +87,39 @@ public class ForestTests
     }
 
     [Test]
-    public void 木は葉と幹が同じマスに揃っている()
+    public void 木を作るタイルが欠けずに揃っている()
     {
-        Tilemap[] leafMaps = { FindMap("LowerLayer"), FindMap("Layer") };
-        var trunks = Trees(ground, "_Trunk");
-        Assert.IsNotEmpty(trunks);
-        CollectionAssert.AreEquivalent(trunks, leafMaps.SelectMany(map => Trees(map, "_Leaves")));
+        Dictionary<string, string[]> kinds = PiecesByKind();
+        var broken = new List<string>();
+        int count = 0;
+        foreach (string set in Sets)
+        {
+            foreach (var tree in PaintedPieces(set).GroupBy(p => (p.kind, p.corner)))
+            {
+                count++;
+                string[] missing = kinds[tree.Key.kind].Except(tree.Select(p => p.name)).ToArray();
+                if (missing.Length > 0)
+                    broken.Add($"{set} {tree.Key.kind} 左上{tree.Key.corner} 不足: {string.Join(", ", missing)}");
+            }
+        }
+        Assert.Greater(count, 0, "木が1本もない");
+        CollectionAssert.IsEmpty(broken);
+    }
+
+    [Test]
+    public void 当たり判定のある木のタイルは幹に塗られている()
+    {
+        var misplaced = new List<string>();
+        foreach (string set in Sets)
+        {
+            Tilemap leaves = FindTreeMap(set + "Leaves");
+            foreach (Vector3Int cell in leaves.cellBounds.allPositionsWithin)
+            {
+                if (leaves.HasTile(cell) && leaves.GetColliderType(cell) != Tile.ColliderType.None)
+                    misplaced.Add($"{leaves.name} {cell} {leaves.GetTile(cell).name}");
+            }
+        }
+        CollectionAssert.IsEmpty(misplaced);
     }
 
     [Test]
@@ -111,21 +150,37 @@ public class ForestTests
         return paths;
     }
 
-    private static Tilemap FindMap(string name)
+    private static Tilemap FindTreeMap(string name)
     {
-        return GameObject.Find("Grid/" + name).GetComponent<Tilemap>();
+        return GameObject.Find("TreeGrid/" + name).GetComponent<Tilemap>();
     }
 
-    private static List<string> Trees(Tilemap map, string part)
+    // 木の種類ごとに、1本を作るのに必要なタイルの名前
+    private static Dictionary<string, string[]> PiecesByKind()
     {
-        var trees = new List<string>();
-        foreach (Vector3Int cell in map.cellBounds.allPositionsWithin)
+        return AssetDatabase.FindAssets("t:Tile", new[] { "Assets/Sprites/Tilemap/Tree" })
+            .Select(id => System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(id)))
+            .GroupBy(name => PieceName.Match(name).Groups[1].Value)
+            .ToDictionary(group => group.Key, group => group.ToArray());
+    }
+
+    // 塗られたタイルと、それが属する木の左上のマス
+    private static List<(string kind, Vector3Int corner, string name)> PaintedPieces(string set)
+    {
+        var pieces = new List<(string kind, Vector3Int corner, string name)>();
+        foreach (Tilemap map in new[] { FindTreeMap(set + "Trunk"), FindTreeMap(set + "Leaves") })
         {
-            TileBase tile = map.GetTile(cell);
-            if (tile != null && tile.name.StartsWith("Tree") && tile.name.EndsWith(part))
-                trees.Add($"{tile.name.Replace(part, "")} {cell}");
+            foreach (Vector3Int cell in map.cellBounds.allPositionsWithin)
+            {
+                if (!map.HasTile(cell)) continue;
+                string name = map.GetTile(cell).name;
+                Match match = PieceName.Match(name);
+                Assert.IsTrue(match.Success, $"{map.name} {cell} に木以外のタイル {name} がある");
+                var offset = new Vector3Int(-int.Parse(match.Groups[3].Value), int.Parse(match.Groups[2].Value), 0);
+                pieces.Add((match.Groups[1].Value, cell + offset, name));
+            }
         }
-        return trees;
+        return pieces;
     }
 
     private static List<Vector2> EventPlaces()
@@ -159,7 +214,8 @@ public class ForestTests
 
     private bool IsBlocked(Vector2 position)
     {
+        // 森のエリア（SRoom）は、入ったことを知るだけで体をさえぎらない
         return Physics2D.OverlapCapsuleAll(position + body.offset, body.size, body.direction, 0f)
-            .Any(c => c.gameObject == ground.gameObject);
+            .Any(c => !c.isTrigger && c.GetComponent<Tilemap>() != null);
     }
 }
