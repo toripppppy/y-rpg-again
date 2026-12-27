@@ -8232,6 +8232,7 @@ GameObject:
   - component: {fileID: 600662014}
   - component: {fileID: 700000003}
   - component: {fileID: 700000002}
+  - component: {fileID: 700000004}
   m_Layer: 0
   m_Name: Flowchart
   m_TagString: Untagged
@@ -28815,6 +28816,7 @@ MonoBehaviour:
   - {fileID: 600661691}
   - {fileID: 600661613}
   - {fileID: 600661662}
+  - {fileID: 700000004}
   - {fileID: 600661649}
   - {fileID: 600661650}
   - {fileID: 600661663}
@@ -38253,14 +38255,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 29
-    lastTurn: 0
-    visible: 0
-    setsPosition: 0
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1 &648866925
 GameObject:
   m_ObjectHideFlags: 0
@@ -38659,14 +38661,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 22
-    lastTurn: 0
-    visible: 0
-    setsPosition: 0
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: 40.5, y: 19.6}
+    sprite: {fileID: 0}
+    fireOnCollision: 1
+    message: 
+  - type: 0
+    firstTurn: 22
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1 &663378457
 GameObject:
   m_ObjectHideFlags: 0
@@ -39712,6 +39721,27 @@ MonoBehaviour:
       vector4Data:
         vector4Ref: {fileID: 0}
         vector4Val: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &700000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600660563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbd8c931f22994b9d90e2037fffaa770, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: 1488
+  indentLevel: 0
+  _targetGameObject:
+    gameObjectRef: {fileID: 0}
+    gameObjectVal: {fileID: 645532536}
+  activeState:
+    booleanRef: {fileID: 0}
+    booleanVal: 0
+  targetGameObjectOLD: {fileID: 0}
 --- !u!1001 &718618344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39994,21 +40024,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 13
-    lastTurn: 14
-    visible: 1
-    setsPosition: 0
-    position: {x: 0, y: 0}
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: -20.45, y: 26.58}
     sprite: {fileID: 0}
-    reaction: 2
-  - firstTurn: 15
-    lastTurn: 0
-    visible: 1
-    setsPosition: 0
-    position: {x: 0, y: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 13
+    active: 1
+    position: {x: -20.45, y: 26.58}
     sprite: {fileID: 0}
-    reaction: 1
+    fireOnCollision: 1
+    message: 
+  - type: 0
+    firstTurn: 15
+    active: 1
+    position: {x: -20.45, y: 26.58}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
 --- !u!1 &732987776
 GameObject:
   m_ObjectHideFlags: 0
@@ -49290,14 +49327,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 27
-    lastTurn: 0
-    visible: 1
-    setsPosition: 0
-    position: {x: 0, y: 0}
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: 0.41, y: 0.79}
+    sprite: {fileID: 21300000, guid: 3241bef053c0c43eeb90c4c1263bf4e4, type: 3}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 27
+    active: 1
+    position: {x: 0.41, y: 0.79}
     sprite: {fileID: 21300000, guid: 6518df67d5ece4491a748a22c6413dae, type: 3}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1 &1403950652 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2094827918355497756, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -56977,6 +57021,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Adventurer
       objectReference: {fileID: 0}
+    - target: {fileID: 2094827918355497756, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3753819723432344219, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -57053,14 +57101,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 1
-    lastTurn: 0
-    visible: 0
-    setsPosition: 0
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1001 &1562149710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57943,21 +57991,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 10
-    lastTurn: 21
-    visible: 1
-    setsPosition: 1
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: 0.52, y: -2.25}
+    sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 10
+    active: 1
     position: {x: 0.5, y: -26.5}
     sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
-    reaction: 0
-  - firstTurn: 22
-    lastTurn: 0
-    visible: 0
-    setsPosition: 0
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 22
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1001 &1632404400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58628,14 +58683,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 10
-    lastTurn: 0
-    visible: 0
-    setsPosition: 0
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: 27, y: 12.1}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 10
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1 &1659266171
 GameObject:
   m_ObjectHideFlags: 0
@@ -87782,21 +87844,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  states:
-  - firstTurn: 22
-    lastTurn: 30
-    visible: 0
-    setsPosition: 0
+  changes:
+  - type: 0
+    firstTurn: 1
+    active: 1
+    position: {x: 45.62, y: 19.26}
+    sprite: {fileID: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 22
+    active: 0
     position: {x: 0, y: 0}
     sprite: {fileID: 0}
-    reaction: 0
-  - firstTurn: 31
-    lastTurn: 0
-    visible: 1
-    setsPosition: 0
-    position: {x: 0, y: 0}
+    fireOnCollision: 0
+    message: 
+  - type: 0
+    firstTurn: 31
+    active: 1
+    position: {x: 45.62, y: 19.26}
     sprite: {fileID: 0}
-    reaction: 0
+    fireOnCollision: 0
+    message: 
 --- !u!1 &1752965111
 GameObject:
   m_ObjectHideFlags: 0

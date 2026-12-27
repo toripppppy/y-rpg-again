@@ -9,6 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
 
 // Game.unityの設定ミスを検査する。シーンは開くだけで、保存しない
 public class GameSceneTests
@@ -90,6 +91,101 @@ public class GameSceneTests
         }
     }
 
+    [Test]
+    public void ターンごとの変化はターン1から順に書かれている()
+    {
+        var errors = new List<string>();
+        foreach (TurnDrivenObject target in All<TurnDrivenObject>())
+        {
+            string path = PathOf(target.transform);
+            if (target.Changes.Count == 0) errors.Add($"{path}: 変化が1つもない");
+            if (!target.Changes.Select(c => c.firstTurn).SequenceEqual(target.Changes.Select(c => c.firstTurn).OrderBy(t => t)))
+                errors.Add($"{path}: ターンの順に並んでいない");
+
+            foreach (var sameType in target.Changes.GroupBy(c => c.type))
+            {
+                if (sameType.First().firstTurn != 1) errors.Add($"{path}: {sameType.Key} がターン1から始まっていない");
+                if (sameType.GroupBy(c => c.firstTurn).Any(g => g.Count() > 1))
+                    errors.Add($"{path}: 同じターンの {sameType.Key} が複数ある");
+            }
+
+            var animator = target.GetComponent<Animator>();
+            bool animated = animator != null && animator.enabled;
+            var trigger = target.GetComponent<MessageTrigger>();
+            foreach (TurnChange change in target.Changes)
+            {
+                if (change.type == TurnChange.Type.Message)
+                {
+                    if (trigger == null) errors.Add($"{path}: MessageTriggerがないのにMessageがある");
+                    continue;
+                }
+                if (!change.active) continue;
+                if (animated != (change.sprite == null))
+                    errors.Add($"{path}: ターン {change.firstTurn} の sprite は、アニメーションするキャラだけ空にする");
+                if (change.fireOnCollision && trigger == null)
+                    errors.Add($"{path}: MessageTriggerがないので fireOnCollision は働かない");
+            }
+        }
+        AssertNoErrors(errors);
+    }
+
+    // 編集画面で見える姿と、実際に始まったときの姿を揃える
+    [Test]
+    public void シーンに置かれた姿はターン1と一致する()
+    {
+        var errors = new List<string>();
+        try
+        {
+            foreach (TurnDrivenObject target in All<TurnDrivenObject>())
+            {
+                string placed = DescribeState(target);
+                target.Apply(1);
+                if (DescribeState(target) != placed)
+                    errors.Add($"{PathOf(target.transform)}: シーンは {placed}、ターン1は {DescribeState(target)}");
+            }
+        }
+        finally
+        {
+            OpenScene();
+        }
+        AssertNoErrors(errors);
+    }
+
+    [Test]
+    public void 会話だけが変わっても演出で動かした位置は戻らない()
+    {
+        var gameObject = new GameObject("TurnDrivenObjectProbe");
+        try
+        {
+            var trigger = gameObject.AddComponent<MessageTrigger>();
+            var target = gameObject.AddComponent<TurnDrivenObject>();
+            PrivateAccess.Set(target, "changes", new List<TurnChange>
+            {
+                new TurnChange { type = TurnChange.Type.State, firstTurn = 1, position = Vector2.one },
+                new TurnChange { type = TurnChange.Type.Message, firstTurn = 1, message = "a" },
+                new TurnChange { type = TurnChange.Type.Message, firstTurn = 5, message = "b" },
+                new TurnChange { type = TurnChange.Type.State, firstTurn = 9, position = Vector2.zero }
+            });
+
+            target.Apply(1);
+            Assert.AreEqual(Vector3.one - Vector3.forward, gameObject.transform.localPosition);
+            Assert.AreEqual("a", trigger.message);
+
+            var moved = new Vector3(7f, 7f, 0f);
+            gameObject.transform.localPosition = moved;
+            target.Apply(6);
+            Assert.AreEqual("b", trigger.message);
+            Assert.AreEqual(moved, gameObject.transform.localPosition);
+
+            target.Apply(9);
+            Assert.AreEqual(Vector3.zero, gameObject.transform.localPosition);
+        }
+        finally
+        {
+            Object.DestroyImmediate(gameObject);
+        }
+    }
+
     // ロードでは、途中のターンを飛ばして現在のターンだけを反映する
     [Test]
     public void ターンごとの状態は途中のターンを飛ばしても同じになる()
@@ -106,9 +202,6 @@ public class GameSceneTests
         {
             foreach (TurnDrivenObject target in targets)
             {
-                foreach (int turn in turns.Where(t => target.States.Count(s => s.Includes(t)) > 1))
-                    errors.Add($"{PathOf(target.transform)}: ターン {turn} の状態が複数ある");
-
                 Action reset = RememberState(target);
                 var inOrder = new List<string>();
                 foreach (int turn in turns)
@@ -143,7 +236,8 @@ public class GameSceneTests
         var renderer = target.GetComponent<SpriteRenderer>();
         var trigger = target.GetComponent<MessageTrigger>();
         return $"表示 位置={target.transform.localPosition}"
-            + $" 絵={(renderer != null ? renderer.sprite : null)} 触れて反応={trigger != null && trigger.fireOnCollision}";
+            + $" 絵={(renderer != null ? renderer.sprite : null)} fireOnCollision={trigger != null && trigger.fireOnCollision}"
+            + $" message={(trigger != null ? trigger.message : null)}";
     }
 
     private static Action RememberState(TurnDrivenObject target)
@@ -154,12 +248,20 @@ public class GameSceneTests
         Vector3 position = target.transform.localPosition;
         Sprite sprite = renderer != null ? renderer.sprite : null;
         bool fireOnCollision = trigger != null && trigger.fireOnCollision;
+        string message = trigger != null ? trigger.message : null;
         return () =>
         {
             target.gameObject.SetActive(active);
             target.transform.localPosition = position;
             if (renderer != null) renderer.sprite = sprite;
-            if (trigger != null) trigger.fireOnCollision = fireOnCollision;
+            if (trigger != null)
+            {
+                trigger.fireOnCollision = fireOnCollision;
+                trigger.message = message;
+            }
+            // 読み込み直した直後と同じく、まだ何も反映していない状態にする
+            PrivateAccess.Set(target, "appliedState", null);
+            PrivateAccess.Set(target, "appliedMessage", null);
         };
     }
 
