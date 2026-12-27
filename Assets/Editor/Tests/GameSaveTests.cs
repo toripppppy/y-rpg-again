@@ -116,7 +116,7 @@ public class GameSaveTests
             for (int i = 0; i < 10; i++) yield return null;
             Assert.IsEmpty(battle.GetExecutingBlocks());
             GameSaveData fighting = SaveAndRead();
-            Assert.IsTrue(fighting.storyObjects.Single(o => o.id == "Reaper").active);
+            Assert.IsTrue(fighting.optionalEnemies.Single(e => e.id == "Reaper").present);
             Assert.AreEqual(talking.player.x, fighting.player.x, 0.01f);
 
             // 戦闘が終われば、また現在の状態を保存できる
@@ -125,7 +125,7 @@ public class GameSaveTests
                 && battle.GetExecutingBlocks().Count == 0
                 && GameObject.Find("Flowchart").GetComponent<Flowchart>().GetExecutingBlocks().Count == 0);
             for (int i = 0; i < 10; i++) yield return null;
-            Assert.IsFalse(SaveAndRead().storyObjects.Single(o => o.id == "Reaper").active);
+            Assert.IsFalse(SaveAndRead().optionalEnemies.Single(e => e.id == "Reaper").present);
         }
         finally
         {
@@ -301,14 +301,8 @@ public class GameSaveTests
         data.collectedItemIds.AddRange(new[] { 0, 3 });
         data.music = new MusicSaveData { clip = "floor2", loop = true };
 
-        StoryObjectSaveData pachi = data.storyObjects.Single(o => o.id == "Pachi");
-        pachi.x = 0.5f;
-        pachi.y = -26.5f;
-        pachi.sprite = "pipo-charachip001b_1";
-        data.storyObjects.Single(o => o.id == "Slime").active = false;
-        data.storyObjects.Single(o => o.id == "hontai").active = true;
-        data.storyObjects.Single(o => o.id == "Nanasi").alpha = 0f;
-        data.storyObjects.Single(o => o.id == "Adventurer").active = false;
+        data.optionalEnemies.Single(e => e.id == "Zen").present = false;
+        data.optionalEnemies.Single(e => e.id == "hontai").present = true;
         return data;
     }
 
@@ -319,6 +313,9 @@ public class GameSaveTests
         Assert.AreEqual(JsonUtility.ToJson(expected, true), JsonUtility.ToJson(actual, true));
 
         // 保存データに入れず、復元時に揃えるもの
+        Assert.IsNull(GameObject.Find("Adventurer"));
+        Assert.IsNull(GameObject.Find("Slime"));
+        Assert.AreEqual(-26.5f, GameObject.Find("Pachi").transform.position.y, 0.5f);
         Flowchart flowchart = GameObject.Find("Flowchart").GetComponent<Flowchart>();
         Assert.AreEqual(expected.turn, flowchart.GetIntegerVariable("turn"));
         Assert.AreEqual(expected.player.name, flowchart.GetStringVariable("player_name"));

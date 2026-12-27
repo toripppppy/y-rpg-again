@@ -91289,9 +91289,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1799485656}
-  - component: {fileID: 1799485655}
   - component: {fileID: 1799485657}
   - component: {fileID: 1799485658}
+  - component: {fileID: 1799485659}
   m_Layer: 0
   m_Name: GameSave
   m_TagString: Untagged
@@ -91299,61 +91299,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1799485655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1799485654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6591ad1f68f4e4de7b829c10f08dd435, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  entries:
-  - id: Slime
-    target: {fileID: 1655630262}
-    sprites: []
-  - id: Reaper
-    target: {fileID: 733142468}
-    sprites: []
-  - id: Nusi_Enemy
-    target: {fileID: 1737927444}
-    sprites: []
-  - id: Zen
-    target: {fileID: 1539600493}
-    sprites: []
-  - id: hontai
-    target: {fileID: 819699895}
-    sprites: []
-  - id: Pachi
-    target: {fileID: 1626306530}
-    sprites:
-    - {fileID: -104577281, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
-    - {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
-  - id: Nusi
-    target: {fileID: 661684315}
-    sprites: []
-  - id: Knowledji
-    target: {fileID: 79914407}
-    sprites: []
-  - id: Nanasi
-    target: {fileID: 645532536}
-    sprites: []
-  - id: Worker
-    target: {fileID: 721570923}
-    sprites: []
-  - id: Adventurer
-    target: {fileID: 1485817371}
-    sprites: []
-  - id: PastSelf
-    target: {fileID: 2119522791}
-    sprites: []
-  - id: KnowledjiPopup
-    target: {fileID: 1394489989}
-    sprites:
-    - {fileID: 21300000, guid: 6518df67d5ece4491a748a22c6413dae, type: 3}
 --- !u!4 &1799485656
 Transform:
   m_ObjectHideFlags: 0
@@ -91383,7 +91328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameManager: {fileID: 102385939}
   flowchart: {fileID: 600660564}
-  storyObjects: {fileID: 1799485655}
+  optionalEnemies: {fileID: 1799485659}
   items: {fileID: 1894130926}
   player: {fileID: 1139731384}
   playerProfile: {fileID: 988483970}
@@ -91411,6 +91356,25 @@ MonoBehaviour:
   settingMenu: {fileID: 311282209}
   battleCanvas: {fileID: 748096482}
   epilogueCanvas: {fileID: 457721884}
+--- !u!114 &1799485659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799485654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed0566de4ed5b4c8aae0e965401dacb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entries:
+  - id: Reaper
+    target: {fileID: 733142468}
+  - id: Zen
+    target: {fileID: 1539600493}
+  - id: hontai
+    target: {fileID: 819699895}
 --- !u!1 &1800386977
 GameObject:
   m_ObjectHideFlags: 0

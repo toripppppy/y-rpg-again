@@ -163,20 +163,23 @@ public class GameSceneTests
         };
     }
 
-    // 復元時に毎回同じ状態へ揃えるか、イベント内だけで使うもの。登録簿には入れない
+    // 復元時に毎回同じ状態へ揃えるか、イベント内だけで使うもの
     private static readonly string[] NotStoryObjects =
-        { "Player", "Flowchart", "BattleCanvas", "MainUICanvas", "EventCanvas", "Screen", "Filter", "AttackObject" };
+    {
+        "Player", "Flowchart", "BattleCanvas", "MainUICanvas", "EventCanvas", "Screen", "Filter", "AttackObject",
+        "Knowledji", // 会話のために近くへ来るが、終わるまでに元の場所へ戻る
+        "PastSelf" // 回想の中だけに現れる
+    };
 
     [Test]
-    public void 物語で変化するオブジェクトはすべて登録されている()
+    public void Flowchartが変えるオブジェクトの結果はターンかセーブデータから決まる()
     {
-        StoryObjectRegistry registry = All<StoryObjectRegistry>().Single();
+        OptionalEnemyRegistry registry = All<OptionalEnemyRegistry>().Single();
         CollectionAssert.AllItemsAreUnique(registry.Entries.Select(e => e.id));
         CollectionAssert.AllItemsAreNotNull(registry.Entries.Select(e => e.target));
 
         // 敵はEndBattleが変数経由で無効にするため、コマンドの対象には現れない
         List<GameObject> changed = All<EnemyController>().Select(e => e.gameObject).ToList();
-        var errors = new List<string>();
         foreach (Command command in All<Command>())
         {
             switch (command)
@@ -196,60 +199,18 @@ public class GameSceneTests
                         changed.Add(PrivateAccess.Get<GameObject>(command, "targetObject"));
                     break;
                 case SetSprite _:
-                    var sprite = PrivateAccess.Get<Sprite>(command, "sprite");
-                    foreach (SpriteRenderer target in PrivateAccess.Get<List<SpriteRenderer>>(command, "spriteRenderers"))
-                    {
-                        changed.Add(target.gameObject);
-                        var entry = registry.Entries.FirstOrDefault(e => e.target == target.gameObject);
-                        if (entry != null && !entry.sprites.Contains(sprite))
-                            errors.Add($"{target.name} のスプライト {sprite.name} が登録されていない");
-                    }
+                    changed.AddRange(PrivateAccess.Get<List<SpriteRenderer>>(command, "spriteRenderers")
+                        .Select(r => r.gameObject));
                     break;
             }
         }
 
-        errors.AddRange(changed.Where(o => o != null).Distinct()
-            .Where(o => !NotStoryObjects.Contains(o.name) && registry.Entries.All(e => e.target != o))
-            .Select(o => $"{PathOf(o.transform)} が登録されていない"));
         Assert.Greater(changed.Count, 20, "検査対象が見つからない");
-        AssertNoErrors(errors);
-    }
-
-    [Test]
-    public void 登録したオブジェクトは変えた後でも元の状態に復元できる()
-    {
-        StoryObjectRegistry registry = All<StoryObjectRegistry>().Single();
-        List<StoryObjectSaveData> before = registry.Capture();
-        StoryObjectRegistry.Entry pachi = registry.Entries.Single(e => e.id == "Pachi");
-        var pachiRenderer = pachi.target.GetComponent<SpriteRenderer>();
-        Sprite initialSprite = pachiRenderer.sprite;
-        try
-        {
-            pachiRenderer.sprite = pachi.sprites[0];
-            pachi.target.transform.position += new Vector3(3f, -2f, 0f);
-            List<StoryObjectSaveData> changed = registry.Capture();
-            Assert.AreEqual(pachi.sprites[0].name, changed.Single(o => o.id == "Pachi").sprite);
-
-            foreach (StoryObjectRegistry.Entry entry in registry.Entries)
-            {
-                entry.target.SetActive(!entry.target.activeSelf);
-                entry.target.transform.position += Vector3.one;
-                var renderer = entry.target.GetComponent<SpriteRenderer>();
-                renderer.color = new Color(1f, 1f, 1f, 0.5f);
-                var trigger = entry.target.GetComponentInChildren<MessageTrigger>(true);
-                if (trigger != null) trigger.fireOnCollision = !trigger.fireOnCollision;
-            }
-            pachiRenderer.sprite = initialSprite;
-
-            registry.Restore(changed);
-            CollectionAssert.AreEqual(changed.Select(o => JsonUtility.ToJson(o)),
-                registry.Capture().Select(o => JsonUtility.ToJson(o)));
-        }
-        finally
-        {
-            pachiRenderer.sprite = initialSprite;
-            registry.Restore(before);
-        }
+        AssertNoErrors(changed.Where(o => o != null).Distinct()
+            .Where(o => !NotStoryObjects.Contains(o.name)
+                && o.GetComponent<TurnDrivenObject>() == null
+                && registry.Entries.All(e => e.target != o))
+            .Select(o => $"{PathOf(o.transform)}: TurnDrivenObjectもOptionalEnemyRegistryへの登録もない"));
     }
 
     [Test]

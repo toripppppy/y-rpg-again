@@ -13,7 +13,7 @@ public sealed class GameStateService : MonoBehaviour
 
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Flowchart flowchart;
-    [SerializeField] private StoryObjectRegistry storyObjects;
+    [SerializeField] private OptionalEnemyRegistry optionalEnemies;
     [SerializeField] private ItemCollectionService items;
 
     [Header("プレイヤー")]
@@ -38,7 +38,7 @@ public sealed class GameStateService : MonoBehaviour
             turn = gameManager.GetCurrentTurn(),
             player = new PlayerSaveData { x = position.x, y = position.y },
             music = CaptureMusic(),
-            storyObjects = storyObjects.Capture()
+            optionalEnemies = optionalEnemies.Capture()
         };
 
         if (profile != null)
@@ -66,13 +66,13 @@ public sealed class GameStateService : MonoBehaviour
         battleCanvas.SetActive(false);
 
         items.Restore(data.collectedItemIds);
-        storyObjects.Restore(data.storyObjects);
+        optionalEnemies.Restore(data.optionalEnemies);
 
         playerProfile.Restore(data.player.name, data.player.level, data.player.xp);
         flowchart.SetStringVariable("player_name", data.player.name);
         if (playerProfile.Profile != null) xpBar.UpdateProgress(data.player.level, data.player.xp);
 
-        // 会話の相手とミッションの表示は、ターンの通知を受けて揃う
+        // 物語のキャラ、会話の相手、ミッションの表示は、ターンの通知を受けて揃う
         gameManager.ChangeTurn(data.turn);
 
         Transform playerTransform = player.transform;
