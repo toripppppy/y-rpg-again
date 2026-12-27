@@ -1733,7 +1733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flowchart: {fileID: 600660564}
-  turn: 1
+  gameSave: {fileID: 1799485658}
   onTurnUpdate:
     m_PersistentCalls:
       m_Calls: []
@@ -89556,6 +89556,7 @@ GameObject:
   - component: {fileID: 1799485656}
   - component: {fileID: 1799485655}
   - component: {fileID: 1799485657}
+  - component: {fileID: 1799485658}
   m_Layer: 0
   m_Name: GameSave
   m_TagString: Untagged
@@ -89657,6 +89658,24 @@ MonoBehaviour:
   mainUICanvas: {fileID: 1820157054}
   eventCanvas: {fileID: 1734594990}
   battleCanvas: {fileID: 748096482}
+--- !u!114 &1799485658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799485654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce292bf2764f14a368537e1f153437fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameState: {fileID: 1799485657}
+  flowchart: {fileID: 600660564}
+  battleFlowchart: {fileID: 1484637056}
+  settingMenu: {fileID: 311282209}
+  battleCanvas: {fileID: 748096482}
+  epilogueCanvas: {fileID: 457721884}
 --- !u!1 &1800386977
 GameObject:
   m_ObjectHideFlags: 0
