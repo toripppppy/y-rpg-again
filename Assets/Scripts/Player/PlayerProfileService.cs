@@ -25,6 +25,16 @@ public sealed class PlayerProfileService : MonoBehaviour
         Profile.ChangeName(name);
     }
 
+    /// <summary>
+    /// セーブデータから復元する。受付で登録する前（名前が空）なら、プロフィールはまだない。
+    /// </summary>
+    public void Restore(string name, int level, int xp)
+    {
+        Profile = string.IsNullOrWhiteSpace(name)
+            ? null
+            : new PlayerProfile(new PlayerName(name), new PlayerLevel(level), new PlayerXp(xp));
+    }
+
     public void ChangeLevel(int level)
     {
         if (Profile == null)
