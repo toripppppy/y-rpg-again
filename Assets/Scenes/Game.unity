@@ -1698,6 +1698,7 @@ GameObject:
   m_Component:
   - component: {fileID: 102385938}
   - component: {fileID: 102385939}
+  - component: {fileID: 102385940}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1737,6 +1738,19 @@ MonoBehaviour:
   onTurnUpdate:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &102385940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102385937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9bb83ceede9d4bdf84eec7118ca2fe0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameManager: {fileID: 102385939}
 --- !u!1 &105113220
 GameObject:
   m_ObjectHideFlags: 0
@@ -5734,11 +5748,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 1660186936}
   m_PrefabAsset: {fileID: 0}
---- !u!212 &401847882 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 2094827919165864356, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
-  m_PrefabInstance: {fileID: 1394489988}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &414972212 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -7292,7 +7301,6 @@ GameObject:
   - component: {fileID: 600660846}
   - component: {fileID: 600660849}
   - component: {fileID: 600660848}
-  - component: {fileID: 600660852}
   - component: {fileID: 600660851}
   - component: {fileID: 600660850}
   - component: {fileID: 600660893}
@@ -7383,7 +7391,6 @@ GameObject:
   - component: {fileID: 600661037}
   - component: {fileID: 600661036}
   - component: {fileID: 600661035}
-  - component: {fileID: 600661034}
   - component: {fileID: 600661041}
   - component: {fileID: 600661043}
   - component: {fileID: 600661044}
@@ -7395,7 +7402,6 @@ GameObject:
   - component: {fileID: 600661048}
   - component: {fileID: 600661051}
   - component: {fileID: 600661050}
-  - component: {fileID: 600661056}
   - component: {fileID: 600661053}
   - component: {fileID: 600661054}
   - component: {fileID: 600661055}
@@ -7450,8 +7456,6 @@ GameObject:
   - component: {fileID: 600661094}
   - component: {fileID: 600661095}
   - component: {fileID: 600661093}
-  - component: {fileID: 600661109}
-  - component: {fileID: 600661110}
   - component: {fileID: 600661160}
   - component: {fileID: 600661159}
   - component: {fileID: 600661158}
@@ -7634,7 +7638,6 @@ GameObject:
   - component: {fileID: 600661335}
   - component: {fileID: 600661337}
   - component: {fileID: 600661336}
-  - component: {fileID: 600661341}
   - component: {fileID: 600661339}
   - component: {fileID: 600661340}
   - component: {fileID: 600661338}
@@ -7719,7 +7722,6 @@ GameObject:
   - component: {fileID: 600661413}
   - component: {fileID: 600661428}
   - component: {fileID: 600661435}
-  - component: {fileID: 600661434}
   - component: {fileID: 600661433}
   - component: {fileID: 600661432}
   - component: {fileID: 600661431}
@@ -8131,8 +8133,6 @@ GameObject:
   - component: {fileID: 600661909}
   - component: {fileID: 600661912}
   - component: {fileID: 600661911}
-  - component: {fileID: 600661913}
-  - component: {fileID: 600661914}
   - component: {fileID: 600661915}
   - component: {fileID: 600661916}
   - component: {fileID: 600661917}
@@ -8230,6 +8230,8 @@ GameObject:
   - component: {fileID: 600662012}
   - component: {fileID: 600662013}
   - component: {fileID: 600662014}
+  - component: {fileID: 700000003}
+  - component: {fileID: 700000002}
   m_Layer: 0
   m_Name: Flowchart
   m_TagString: Untagged
@@ -11338,7 +11340,6 @@ MonoBehaviour:
   eventHandler: {fileID: 600660892}
   commandList:
   - {fileID: 600660849}
-  - {fileID: 600660852}
   - {fileID: 600660911}
   - {fileID: 600660910}
   - {fileID: 600661921}
@@ -11427,27 +11428,6 @@ MonoBehaviour:
   activeState:
     booleanRef: {fileID: 0}
     booleanVal: 1
-  targetGameObjectOLD: {fileID: 0}
---- !u!114 &600660852
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbd8c931f22994b9d90e2037fffaa770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 266
-  indentLevel: 0
-  _targetGameObject:
-    gameObjectRef: {fileID: 0}
-    gameObjectVal: {fileID: 1485817371}
-  activeState:
-    booleanRef: {fileID: 0}
-    booleanVal: 0
   targetGameObjectOLD: {fileID: 0}
 --- !u!114 &600660892
 MonoBehaviour:
@@ -13684,8 +13664,7 @@ MonoBehaviour:
   - {fileID: 600661038}
   - {fileID: 600661037}
   - {fileID: 600661036}
-  - {fileID: 600661034}
-  - {fileID: 600661056}
+  - {fileID: 700000003}
   - {fileID: 600661035}
   - {fileID: 600661049}
   - {fileID: 600661232}
@@ -13936,23 +13915,6 @@ MonoBehaviour:
     floatRef: {fileID: 0}
     floatVal: 1
   durationOLD: 0
---- !u!114 &600661034
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb33529ad9839477c823df9451695a85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 444
-  indentLevel: 0
-  targetObject: {fileID: 1626306530}
-  type: 0
-  position: {x: 0.5, y: -26.5}
 --- !u!114 &600661035
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -14482,23 +14444,6 @@ MonoBehaviour:
   parentBlock: {fileID: 600661053}
   suppressBlockAutoSelect: 0
   message: pachi3
---- !u!114 &600661056
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bacd6d8da56644cbb2c9a43f96750c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 458
-  indentLevel: 0
-  spriteRenderers:
-  - {fileID: 1626306544}
-  sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
 --- !u!114 &600661057
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -14553,7 +14498,6 @@ MonoBehaviour:
   commandList:
   - {fileID: 600661060}
   - {fileID: 600661057}
-  - {fileID: 600661110}
   - {fileID: 600661092}
   - {fileID: 600661070}
   suppressAllAutoSelections: 0
@@ -15427,7 +15371,6 @@ MonoBehaviour:
   commandList:
   - {fileID: 600661095}
   - {fileID: 600661093}
-  - {fileID: 600661109}
   suppressAllAutoSelections: 0
 --- !u!114 &600661095
 MonoBehaviour:
@@ -15790,96 +15733,6 @@ MonoBehaviour:
   stopVoiceover: 1
   waitForVO: 0
   setSayDialog: {fileID: 0}
---- !u!114 &600661109
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 519
-  indentLevel: 0
-  description: 
-  targetObject: {fileID: 721570923}
-  targetComponentAssemblyName: MessageTrigger, Assembly-CSharp, Version=0.0.0.0,
-    Culture=neutral, PublicKeyToken=null
-  targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: MessageTrigger
-  targetMethod: SetFireOnCollision
-  targetMethodText: 'SetFireOnCollision (Boolean): Void'
-  methodParameters:
-  - objValue:
-      typeAssemblyname: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      typeFullname: System.Boolean
-      intValue: 0
-      boolValue: 0
-      floatValue: 0
-      stringValue: 
-      colorValue: {r: 0, g: 0, b: 0, a: 0}
-      gameObjectValue: {fileID: 0}
-      materialValue: {fileID: 0}
-      objectValue: {fileID: 0}
-      spriteValue: {fileID: 0}
-      textureValue: {fileID: 0}
-      vector2Value: {x: 0, y: 0}
-      vector3Value: {x: 0, y: 0, z: 0}
-    variableKey: 
-  saveReturnValue: 0
-  returnValueVariableKey: 
-  returnValueType: System.Void
-  showInherited: 0
-  callMode: 0
---- !u!114 &600661110
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 520
-  indentLevel: 0
-  description: 
-  targetObject: {fileID: 721570923}
-  targetComponentAssemblyName: MessageTrigger, Assembly-CSharp, Version=0.0.0.0,
-    Culture=neutral, PublicKeyToken=null
-  targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: MessageTrigger
-  targetMethod: SetFireOnCollision
-  targetMethodText: 'SetFireOnCollision (Boolean): Void'
-  methodParameters:
-  - objValue:
-      typeAssemblyname: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      typeFullname: System.Boolean
-      intValue: 0
-      boolValue: 1
-      floatValue: 0
-      stringValue: 
-      colorValue: {r: 0, g: 0, b: 0, a: 0}
-      gameObjectValue: {fileID: 0}
-      materialValue: {fileID: 0}
-      objectValue: {fileID: 0}
-      spriteValue: {fileID: 0}
-      textureValue: {fileID: 0}
-      vector2Value: {x: 0, y: 0}
-      vector3Value: {x: 0, y: 0, z: 0}
-    variableKey: 
-  saveReturnValue: 0
-  returnValueVariableKey: 
-  returnValueType: System.Void
-  showInherited: 0
-  callMode: 0
 --- !u!114 &600661138
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -19486,8 +19339,7 @@ MonoBehaviour:
   - {fileID: 600661299}
   - {fileID: 600661332}
   - {fileID: 600661307}
-  - {fileID: 600661914}
-  - {fileID: 600661341}
+  - {fileID: 700000002}
   - {fileID: 600661310}
   - {fileID: 600661331}
   - {fileID: 600661340}
@@ -20860,27 +20712,6 @@ MonoBehaviour:
   orthoSizeTweenType: 4
   posTweenType: 4
   rotTweenType: 4
---- !u!114 &600661341
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbd8c931f22994b9d90e2037fffaa770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 747
-  indentLevel: 0
-  _targetGameObject:
-    gameObjectRef: {fileID: 0}
-    gameObjectVal: {fileID: 1626306530}
-  activeState:
-    booleanRef: {fileID: 0}
-    booleanVal: 0
-  targetGameObjectOLD: {fileID: 0}
 --- !u!114 &600661343
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -22288,7 +22119,6 @@ MonoBehaviour:
   - {fileID: 600661414}
   - {fileID: 600661413}
   - {fileID: 600661435}
-  - {fileID: 600661434}
   - {fileID: 600661433}
   - {fileID: 600661432}
   - {fileID: 600661431}
@@ -23032,23 +22862,6 @@ MonoBehaviour:
   fadeColor: {r: 0, g: 0, b: 0, a: 1}
   fadeTexture: {fileID: 0}
   fadeTweenType: 4
---- !u!114 &600661434
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bacd6d8da56644cbb2c9a43f96750c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 850
-  indentLevel: 0
-  spriteRenderers:
-  - {fileID: 401847882}
-  sprite: {fileID: 21300000, guid: 6518df67d5ece4491a748a22c6413dae, type: 3}
 --- !u!114 &600661435
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -31663,7 +31476,6 @@ MonoBehaviour:
   eventHandler: {fileID: 0}
   commandList:
   - {fileID: 600661746}
-  - {fileID: 600661913}
   - {fileID: 600661745}
   - {fileID: 600661744}
   - {fileID: 600661743}
@@ -35042,48 +34854,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: 1386
   indentLevel: 0
---- !u!114 &600661913
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbd8c931f22994b9d90e2037fffaa770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 1388
-  indentLevel: 0
-  _targetGameObject:
-    gameObjectRef: {fileID: 0}
-    gameObjectVal: {fileID: 1737927444}
-  activeState:
-    booleanRef: {fileID: 0}
-    booleanVal: 1
-  targetGameObjectOLD: {fileID: 0}
---- !u!114 &600661914
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbd8c931f22994b9d90e2037fffaa770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 1389
-  indentLevel: 0
-  _targetGameObject:
-    gameObjectRef: {fileID: 0}
-    gameObjectVal: {fileID: 661684315}
-  activeState:
-    booleanRef: {fileID: 0}
-    booleanVal: 0
-  targetGameObjectOLD: {fileID: 0}
 --- !u!114 &600661915
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -38471,6 +38241,26 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 645532534}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &645532544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645532536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 29
+    lastTurn: 0
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1 &648866925
 GameObject:
   m_ObjectHideFlags: 0
@@ -38857,6 +38647,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &661684319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661684315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 22
+    lastTurn: 0
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1 &663378457
 GameObject:
   m_ObjectHideFlags: 0
@@ -39698,6 +39508,210 @@ MonoBehaviour:
   returnValueType: System.Void
   showInherited: 0
   callMode: 0
+--- !u!114 &700000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600660563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba57425c4b6644349aa90cc07d681645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: 1487
+  indentLevel: 0
+  anyVar:
+    variable: {fileID: 600660922}
+    data:
+      animatorData:
+        animatorRef: {fileID: 0}
+        animatorVal: {fileID: 0}
+      audioSourceData:
+        audioSourceRef: {fileID: 0}
+        audioSourceVal: {fileID: 0}
+      booleanData:
+        booleanRef: {fileID: 0}
+        booleanVal: 0
+      collectionData:
+        collectionRef: {fileID: 0}
+        collectionVal: {fileID: 0}
+      collider2DData:
+        collider2DRef: {fileID: 0}
+        collider2DVal: {fileID: 0}
+      colliderData:
+        colliderRef: {fileID: 0}
+        colliderVal: {fileID: 0}
+      colorData:
+        colorRef: {fileID: 0}
+        colorVal: {r: 0, g: 0, b: 0, a: 0}
+      floatData:
+        floatRef: {fileID: 0}
+        floatVal: 0
+      gameObjectData:
+        gameObjectRef: {fileID: 0}
+        gameObjectVal: {fileID: 0}
+      integerData:
+        integerRef: {fileID: 0}
+        integerVal: 22
+      materialData:
+        materialRef: {fileID: 0}
+        materialVal: {fileID: 0}
+      matrix4x4Data:
+        matrix4x4Ref: {fileID: 0}
+        matrix4x4Val:
+          e00: 0
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 0
+      objectData:
+        objectRef: {fileID: 0}
+        objectVal: {fileID: 0}
+      quaternionData:
+        quaternionRef: {fileID: 0}
+        quaternionVal: {x: 0, y: 0, z: 0, w: 0}
+      rigidbody2DData:
+        rigidbody2DRef: {fileID: 0}
+        rigidbody2DVal: {fileID: 0}
+      rigidbodyData:
+        rigidbodyRef: {fileID: 0}
+        rigidbodyVal: {fileID: 0}
+      spriteData:
+        spriteRef: {fileID: 0}
+        spriteVal: {fileID: 0}
+      stringData:
+        stringRef: {fileID: 0}
+        stringVal: 
+      textureData:
+        textureRef: {fileID: 0}
+        textureVal: {fileID: 0}
+      transformData:
+        transformRef: {fileID: 0}
+        transformVal: {fileID: 0}
+      vector2Data:
+        vector2Ref: {fileID: 0}
+        vector2Val: {x: 0, y: 0}
+      vector3Data:
+        vector3Ref: {fileID: 0}
+        vector3Val: {x: 0, y: 0, z: 0}
+      vector4Data:
+        vector4Ref: {fileID: 0}
+        vector4Val: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &700000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600660563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba57425c4b6644349aa90cc07d681645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: 1486
+  indentLevel: 0
+  anyVar:
+    variable: {fileID: 600660922}
+    data:
+      animatorData:
+        animatorRef: {fileID: 0}
+        animatorVal: {fileID: 0}
+      audioSourceData:
+        audioSourceRef: {fileID: 0}
+        audioSourceVal: {fileID: 0}
+      booleanData:
+        booleanRef: {fileID: 0}
+        booleanVal: 0
+      collectionData:
+        collectionRef: {fileID: 0}
+        collectionVal: {fileID: 0}
+      collider2DData:
+        collider2DRef: {fileID: 0}
+        collider2DVal: {fileID: 0}
+      colliderData:
+        colliderRef: {fileID: 0}
+        colliderVal: {fileID: 0}
+      colorData:
+        colorRef: {fileID: 0}
+        colorVal: {r: 0, g: 0, b: 0, a: 0}
+      floatData:
+        floatRef: {fileID: 0}
+        floatVal: 0
+      gameObjectData:
+        gameObjectRef: {fileID: 0}
+        gameObjectVal: {fileID: 0}
+      integerData:
+        integerRef: {fileID: 0}
+        integerVal: 10
+      materialData:
+        materialRef: {fileID: 0}
+        materialVal: {fileID: 0}
+      matrix4x4Data:
+        matrix4x4Ref: {fileID: 0}
+        matrix4x4Val:
+          e00: 0
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 0
+      objectData:
+        objectRef: {fileID: 0}
+        objectVal: {fileID: 0}
+      quaternionData:
+        quaternionRef: {fileID: 0}
+        quaternionVal: {x: 0, y: 0, z: 0, w: 0}
+      rigidbody2DData:
+        rigidbody2DRef: {fileID: 0}
+        rigidbody2DVal: {fileID: 0}
+      rigidbodyData:
+        rigidbodyRef: {fileID: 0}
+        rigidbodyVal: {fileID: 0}
+      spriteData:
+        spriteRef: {fileID: 0}
+        spriteVal: {fileID: 0}
+      stringData:
+        stringRef: {fileID: 0}
+        stringVal: 
+      textureData:
+        textureRef: {fileID: 0}
+        textureVal: {fileID: 0}
+      transformData:
+        transformRef: {fileID: 0}
+        transformVal: {fileID: 0}
+      vector2Data:
+        vector2Ref: {fileID: 0}
+        vector2Val: {x: 0, y: 0}
+      vector3Data:
+        vector3Ref: {fileID: 0}
+        vector3Val: {x: 0, y: 0, z: 0}
+      vector4Data:
+        vector4Ref: {fileID: 0}
+        vector4Val: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1001 &718618344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39968,6 +39982,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fb867d2049d41f597aefdd6b19f598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &721570934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721570923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 13
+    lastTurn: 14
+    visible: 1
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 2
+  - firstTurn: 15
+    lastTurn: 0
+    visible: 1
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 1
 --- !u!1 &732987776
 GameObject:
   m_ObjectHideFlags: 0
@@ -49237,6 +49278,26 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2094827919165864354, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 1394489988}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1394489990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394489989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 27
+    lastTurn: 0
+    visible: 1
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 21300000, guid: 6518df67d5ece4491a748a22c6413dae, type: 3}
+    reaction: 0
 --- !u!1 &1403950652 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2094827918355497756, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -56980,6 +57041,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1561647848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485817371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 1
+    lastTurn: 0
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1001 &1562149710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57850,6 +57931,33 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 2094827918355497745, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
   m_PrefabInstance: {fileID: 394238100}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1626306545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626306530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 10
+    lastTurn: 21
+    visible: 1
+    setsPosition: 1
+    position: {x: 0.5, y: -26.5}
+    sprite: {fileID: 1037649495, guid: 3fd26cfafe46e4e20a7a4736bb19bc56, type: 3}
+    reaction: 0
+  - firstTurn: 22
+    lastTurn: 0
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1001 &1632404400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58508,6 +58616,26 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 6037083435386658385, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
   m_PrefabInstance: {fileID: 2108105575}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1655630267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655630262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 10
+    lastTurn: 0
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1 &1659266171
 GameObject:
   m_ObjectHideFlags: 0
@@ -87642,6 +87770,33 @@ MonoBehaviour:
     m_PostInfinity: 0
     m_RotationOrder: 4
   spriteSize: 1.5
+--- !u!114 &1737927447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737927444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b969722408a814829ae0e54edbdf751d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  states:
+  - firstTurn: 22
+    lastTurn: 30
+    visible: 0
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
+  - firstTurn: 31
+    lastTurn: 0
+    visible: 1
+    setsPosition: 0
+    position: {x: 0, y: 0}
+    sprite: {fileID: 0}
+    reaction: 0
 --- !u!1 &1752965111
 GameObject:
   m_ObjectHideFlags: 0

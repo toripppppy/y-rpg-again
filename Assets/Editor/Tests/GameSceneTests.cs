@@ -90,6 +90,79 @@ public class GameSceneTests
         }
     }
 
+    // ロードでは、途中のターンを飛ばして現在のターンだけを反映する
+    [Test]
+    public void ターンごとの状態は途中のターンを飛ばしても同じになる()
+    {
+        TurnDrivenObject[] targets = All<TurnDrivenObject>().ToArray();
+        int[] turns = All<SetTurn>()
+            .Select(c => PrivateAccess.Get<AnyVariableAndDataPair>(c, "anyVar").data.integerData.Value)
+            .Distinct().OrderBy(t => t).ToArray();
+        Assert.IsNotEmpty(targets);
+        Assert.Greater(turns.Length, 10, "検査対象が見つからない");
+
+        var errors = new List<string>();
+        try
+        {
+            foreach (TurnDrivenObject target in targets)
+            {
+                foreach (int turn in turns.Where(t => target.States.Count(s => s.Includes(t)) > 1))
+                    errors.Add($"{PathOf(target.transform)}: ターン {turn} の状態が複数ある");
+
+                Action reset = RememberState(target);
+                var inOrder = new List<string>();
+                foreach (int turn in turns)
+                {
+                    target.Apply(turn);
+                    inOrder.Add(DescribeState(target));
+                }
+
+                for (int i = 0; i < turns.Length; i++)
+                {
+                    reset();
+                    target.Apply(turns[i]);
+                    string direct = DescribeState(target);
+                    if (direct != inOrder[i])
+                        errors.Add($"{PathOf(target.transform)}: ターン {turns[i]} 順に進むと {inOrder[i]}、直接なら {direct}");
+                }
+                reset();
+            }
+        }
+        finally
+        {
+            OpenScene();
+        }
+        AssertNoErrors(errors);
+    }
+
+    private static string DescribeState(TurnDrivenObject target)
+    {
+        // 見えない間の位置や絵は、遊ぶ人にとって意味がない
+        if (!target.gameObject.activeSelf) return "非表示";
+
+        var renderer = target.GetComponent<SpriteRenderer>();
+        var trigger = target.GetComponent<MessageTrigger>();
+        return $"表示 位置={target.transform.localPosition}"
+            + $" 絵={(renderer != null ? renderer.sprite : null)} 触れて反応={trigger != null && trigger.fireOnCollision}";
+    }
+
+    private static Action RememberState(TurnDrivenObject target)
+    {
+        var renderer = target.GetComponent<SpriteRenderer>();
+        var trigger = target.GetComponent<MessageTrigger>();
+        bool active = target.gameObject.activeSelf;
+        Vector3 position = target.transform.localPosition;
+        Sprite sprite = renderer != null ? renderer.sprite : null;
+        bool fireOnCollision = trigger != null && trigger.fireOnCollision;
+        return () =>
+        {
+            target.gameObject.SetActive(active);
+            target.transform.localPosition = position;
+            if (renderer != null) renderer.sprite = sprite;
+            if (trigger != null) trigger.fireOnCollision = fireOnCollision;
+        };
+    }
+
     // 復元時に毎回同じ状態へ揃えるか、イベント内だけで使うもの。登録簿には入れない
     private static readonly string[] NotStoryObjects =
         { "Player", "Flowchart", "BattleCanvas", "MainUICanvas", "EventCanvas", "Screen", "Filter", "AttackObject" };

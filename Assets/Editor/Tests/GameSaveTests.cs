@@ -109,9 +109,10 @@ public class GameSaveTests
             Object.FindObjectsOfType<EnemyController>().Single(e => e.name == "Reaper").Encountered();
             yield return AdvanceUntil(() => MenuDialog.ActiveMenuDialog != null
                 && MenuDialog.ActiveMenuDialog.IsActive() && MenuDialog.ActiveMenuDialog.DisplayedOptionsCount > 0);
-            MenuDialog.ActiveMenuDialog.CachedButtons[0].onClick.Invoke();
+            ChooseMenu(0);
             Flowchart battle = GameObject.Find("BattleFlowchart").GetComponent<Flowchart>();
-            yield return AdvanceUntil(() => battle.GetExecutingBlocks().Count == 0);
+            yield return AdvanceUntil(() => Object.FindObjectOfType<AttackManager>() != null
+                && battle.GetExecutingBlocks().Count == 0);
             for (int i = 0; i < 10; i++) yield return null;
             Assert.IsEmpty(battle.GetExecutingBlocks());
             GameSaveData fighting = SaveAndRead();
@@ -165,6 +166,130 @@ public class GameSaveTests
         Assert.IsTrue(Object.FindObjectOfType<GameSaveService>().TrySave(out string message), message);
         Assert.IsTrue(GameSaveService.Repository.TryLoad(out GameSaveData data, out string problem), problem);
         return data;
+    }
+
+    // 出来事を実際に最後まで進めた画面と、その直後にセーブしてロードした画面が一致すること。
+    // 会話で動かした結果をTurnDrivenObjectに書き忘れると、ここで食い違う
+    [UnityTest]
+    [Timeout(240000)]
+    public IEnumerator 出来事の後にセーブとロードをしても見た目が変わらない()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
+        yield return new EnterPlayMode();
+
+        string path = Path.Combine(Path.GetTempPath(), $"y-rpg-save-test-{Guid.NewGuid()}.json");
+        GameSaveService.Repository = new SaveFileRepository(path);
+        try
+        {
+            for (int i = 0; i < 5; i++) yield return null;
+
+            var events = new (int turn, string block, int endTurn)[]
+            {
+                (3, "NIgeria", 5), (7, "enterSRoom", 11), (11, "goToFloor2FirstTime", 13), (13, "okWorker", 15),
+                (19, "goToNigeria", 23), (25, "foundKnowledji", 27), (27, "nanasi1", 29)
+            };
+            foreach ((int turn, string block, int endTurn) in events)
+            {
+                GameSaveData start = Object.FindObjectOfType<GameStateService>().Capture();
+                start.turn = turn;
+                start.player = new PlayerSaveData { name = "テスト", level = 1, x = 10.5f, y = -16.3f };
+                GameSaveService.Repository.Save(start);
+                yield return Load();
+
+                GameObject.Find("Flowchart").GetComponent<Flowchart>().ExecuteBlock(block);
+                Time.timeScale = 20f;
+                yield return PlayUntilTurn(endTurn);
+                Time.timeScale = 1f;
+
+                string played = DescribeStory();
+                SaveAndRead();
+                yield return Load();
+                Assert.AreEqual(played, DescribeStory(), $"{block} の後");
+            }
+        }
+        finally
+        {
+            Time.timeScale = 1f;
+            File.Delete(path);
+            GameSaveService.Repository = null;
+        }
+    }
+
+    // 台詞を送り、選択肢は同じ会話を繰り返さないよう順に選び、戦闘はすぐに終わらせながら進める
+    private static IEnumerator PlayUntilTurn(int endTurn)
+    {
+        var gameManager = Object.FindObjectOfType<GameManager>();
+        var gameSave = Object.FindObjectOfType<GameSaveService>();
+        Flowchart battle = GameObject.Find("BattleFlowchart").GetComponent<Flowchart>();
+        int chosen = 0;
+        float end = Time.realtimeSinceStartup + 20f;
+        while (gameManager.GetCurrentTurn() != endTurn
+            || PrivateAccess.Get<SaveCheckpoint>(gameSave, "checkpoint").InEvent)
+        {
+            if (Time.realtimeSinceStartup > end)
+            {
+                string running = string.Join(", ", Object.FindObjectsOfType<Flowchart>(true)
+                    .SelectMany(f => f.GetExecutingBlocks())
+                    .Select(b => $"{b.BlockName}: {b.ActiveCommand.GetType().Name} (itemId {b.ActiveCommand.ItemId})"));
+                Assert.Fail($"ターン {endTurn} まで進まなかった。ターン {gameManager.GetCurrentTurn()}、実行中 [{running}]");
+            }
+            foreach (DialogInput input in Object.FindObjectsOfType<DialogInput>()) input.SetNextLineFlag();
+
+            MenuDialog menu = MenuDialog.ActiveMenuDialog;
+            if (menu != null && menu.IsActive() && menu.DisplayedOptionsCount > 0)
+            {
+                if (GameObject.Find("BattleCanvas") == null) ChooseMenu(chosen++ % menu.DisplayedOptionsCount);
+                else
+                {
+                    menu.Clear();
+                    battle.SendFungusMessage("endBattle");
+                }
+            }
+            yield return null;
+        }
+    }
+
+    // MenuDialogは選択後に描画の終わりを待つが、画面のないバッチ実行ではそこで止まる。
+    // そのため、選んだ項目のブロックを直接始める
+    private static void ChooseMenu(int index)
+    {
+        MenuDialog menu = MenuDialog.ActiveMenuDialog;
+        var label = new TextAdapter();
+        label.InitFromGameObject(menu.CachedButtons[index].gameObject, true);
+        Menu command = Object.FindObjectsOfType<Menu>()
+            .First(c => c.GetFlowchart().SubstituteVariables(PrivateAccess.Get<string>(c, "text")) == label.Text);
+        Block target = PrivateAccess.Get<Block>(command, "targetBlock");
+        menu.Clear();
+        menu.SetActive(false);
+        target.StartExecution();
+    }
+
+    // アニメーション中の絵は毎フレーム変わるので、比べるのは固定の絵だけにする
+    private static string DescribeStory()
+    {
+        var lines = new System.Collections.Generic.List<string>();
+        foreach (string parent in new[] { "StoryNPCs", "Enemys" })
+        {
+            foreach (Transform t in GameObject.Find(parent).GetComponentsInChildren<Transform>(true))
+            {
+                if (t.parent == null) continue;
+                if (!t.gameObject.activeInHierarchy)
+                {
+                    if (t.parent.gameObject.activeInHierarchy) lines.Add($"{t.parent.name}/{t.name} 非表示");
+                    continue;
+                }
+
+                var renderer = t.GetComponent<SpriteRenderer>();
+                var animator = t.GetComponent<Animator>();
+                var trigger = t.GetComponent<MessageTrigger>();
+                string sprite = renderer == null || (animator != null && animator.enabled) || renderer.sprite == null
+                    ? "-" : renderer.sprite.name;
+                string touch = trigger == null ? "-" : trigger.fireOnCollision + "/" + trigger.message;
+                lines.Add($"{t.parent.name}/{t.name} ({t.position.x:F0}, {t.position.y:F0}) 絵={sprite}"
+                    + $" 濃さ={(renderer != null ? renderer.color.a : 0f)} 反応={touch}");
+            }
+        }
+        return string.Join("\n", lines);
     }
 
     private static GameSaveData MiddleOfStory(GameStateService state)
