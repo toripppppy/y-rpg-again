@@ -14,12 +14,12 @@ argument-hint: "[テストのクラス名またはテスト名]"
 
 ```sh
 scripts/test.sh                      # コンパイル + 全テスト
-scripts/test.sh MessageUpdaterTests  # クラス名・テスト名で絞り込み
+scripts/test.sh TurnMessageMapTests  # クラス名・テスト名で絞り込み
 ```
 
 - 作業中は関係するテストに絞ってよい。**完了と判断する前には、必ず全テストを実行する。**
 - 通常は約20秒。`Library/` がない初回は1分以上かかるため、タイムアウトは5分にする。
-- 同じプロジェクトに対して同時に2つ実行しない。
+- 同時に2つ実行しない。クローンでも、`PlayerPrefs` は同じMacの中で共有されるため、手元の記録を上書きしてしまう。
 
 ## 2. 判定
 
@@ -78,9 +78,7 @@ scripts/test.sh MessageUpdaterTests  # クラス名・テスト名で絞り込�
 保留（`[Skipped]`）は、修正するか未決定の不具合候補。直すとユーザーが決めたものだけを扱う。
 
 - 直したら `Ignore` を外し、テストが成功することを確かめる。
-- 次の2つは `Ignore` 以外の除外も消す。
-  - `GameSceneTests` の `KnownMissingMessages`
-  - `GameLaunchTests` の `IsKnownError`
+- `GameSceneTests` の `KnownMissingMessages` のように、`Ignore` 以外の除外があれば、それも消す。
 
 ## 6. 報告
 

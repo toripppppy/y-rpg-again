@@ -32,7 +32,7 @@ lintの設定とビルド用スクリプトはまだありません。
 
 ```sh
 scripts/test.sh                      # コンパイルと全テスト。結果の要約を表示し、成功なら0を返す
-scripts/test.sh MessageUpdaterTests  # クラス名やテスト名で絞り込む
+scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込む
 ```
 
 テストは `Assets/Editor/Tests/` にあります。
@@ -82,8 +82,8 @@ Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者
 
 `onTurnUpdate` を受け取るのは次の2つです。
 
-- `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかです。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
-- `MissionManager`: そのターンのミッションを表示します。
+- `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかで、解析は `TurnMessageMap` が行います。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
+- `MissionManager`: そのターンのミッションを表示します。定義は `Assets/Missions/MissionDictionary.asset` にあります。
 
 `GameManager.OnLoad` は、Flowchartから `turn` と位置を復元し、同じイベントを発火します。
 
@@ -99,7 +99,7 @@ Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者
 2. 敵は自身の情報を `BattleFlowchart` の変数に書き込み、`MessageTrigger.InvokeBlock()` を呼びます。敵（`isEnemy`）の `message` は、常に `encounter` で上書きされます。
 3. `BattleFlowchart` が `BattleManager` を使ってターンを進めます。`AttackManager` はタイミングバーを動かし、クリックされると `attacked` を送ります。`CriticalManager` は当たり判定の重なりでクリティカルを判定します。
 
-敵ごとのステータスは `EntityStatus`、タイミングバーの設定は `EnemySetting` にあります。攻撃力は `BattleManager` に直接書かれています。
+敵ごとの名前、レベル、HP、タイミングバーの設定は `EnemySetting` にあります。戦闘中のHPと勝敗の判定は `BattleParticipantStatus` と `HitPoints` が持ちます。プレイヤーの名前、レベル、XPは `PlayerProfile` にあり、`PlayerProfileService` を通して変更します。攻撃力は `BattleManager` に直接書かれています。
 
 ### 独自のFungusコマンド
 
@@ -107,9 +107,23 @@ Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者
 
 ### アイテム
 
-`ItemManager` は、先頭から `numberOfItems` 個の子オブジェクトを順番にアイテムとして扱います。`Item.itemId` は、その添字と、取得状況を表すビット列の位置を兼ねています。子の順番、`itemId`、`numberOfItems` を必ず揃えてください。
+アイテムの定義（ID、名前、説明、画像）は `Assets/Items/ItemDictionary.asset` にあります。入手方法は2つです。
 
-取得状況は終了時に `PlayerPrefs` へ保存されますが、現在は `Awake` で毎回リセットされるため、次回の起動には引き継がれません。
+- マップに置く: `WorldItem` に `itemId` を設定する
+- 会話で渡す: Fungusの `InvokeMethod` から `ItemCollectionService.CollectItem(id)` を呼ぶ
+
+IDは0から連番で、保存形式の都合により31までです。取得状況は `ItemCollection` が持ち、取得するたびに `PlayerPrefs` へ保存されます。ただし、物語が毎回最初から始まるのに合わせ、起動時は空から始めます（引き継ぐと、シャベルを取れず進行不能になります）。
+
+## ブランチ運用
+
+`develop` は使いません。`main` を定期的に更新するため、次の流れで進めます。
+
+1. `main` から親ブランチを作る
+2. 親ブランチから子ブランチを作り、作業する
+3. 子ブランチから親ブランチへPRを出す
+4. 最後にユーザーが確認し、親ブランチから `main` へPRを出す
+
+`main` は `toripppppy/y-rpg-again` の `main` を指します。本家の `totosuki/y-rpg` には、PRもpushもしません。`gh` では `-R toripppppy/y-rpg-again` を指定してください。
 
 ## リポジトリの注意点
 
