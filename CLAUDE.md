@@ -40,12 +40,13 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 - 単体テスト: 計算や書式解析など、C#だけで完結する処理
 - `GameSceneTests`: `Game.unity` の設定ミス（メッセージの受け手、Fungusから呼ぶメソッド、アイテムIDなど）
 - `GameLaunchTests`: 実際にゲームを起動し、数秒間エラーが出ないこと
+- `GameSaveTests`: 実際に起動し、待機中・会話中・戦闘中のセーブとロードで状態が戻ること
 
 守ること:
 
 - **`Assets/Scripts` にasmdefを追加しない。** Fungusの `InvokeMethod` は、呼び出し先の型を `Assembly-CSharp` というアセンブリ名込みでシーンに保存しています。アセンブリ名が変わると、呼び出し先が見つからなくなります。テストは `Assets/Editor` 以下にあれば、asmdefなしでゲームのスクリプトを参照できます。
 - 保留（`Ignore`）のテストは、修正するか未決定の不具合候補です。直したら保留を外してください。テストを通すために期待値を緩めないでください。
-- `PlayerPrefs` とFungusのセーブデータは、手元で遊ぶゲームと共有されます。テストで触るときは、元に戻すか専用のキーを使ってください。
+- セーブファイルと `PlayerPrefs` は、手元で遊ぶゲームと共有されます。テストでは `GameSaveService.Repository` を一時ファイルに差し替えてください。
 
 ## サブエージェント
 
@@ -61,31 +62,36 @@ scripts/test.sh TurnMessageMapTests  # クラス名やテスト名で絞り込�
 
 ビルド対象のシーンは `Assets/Scenes/Game.unity` だけです。この中にFungusのFlowchartが2つあり、FlowchartのブロックとC#のコンポーネントが互いに呼び合っています。
 
-- `Flowchart`: ストーリーと会話（約100ブロック）。変数 `turn`、`player_x`、`player_y`、`player_name` がセーブ対象の状態です。
+- `Flowchart`: ストーリーと会話（約100ブロック）。変数 `turn` と `player_name` は、`GameManager` と `PlayerProfile` が持つ値の写しです。
 - `BattleFlowchart`: バトルの流れ。変数（`enemy`、`damage`、`is_critical`、`is_battle_ended`、`on_end_message` など）で `BattleManager` と値を受け渡します。
 
 そのため、コード上で呼び出し元がないC#メソッドも、FlowchartやUnityEventから使われていることがあります。publicメソッド、シリアライズされたフィールド、Fungusのメッセージ、Flowchartの変数を改名・削除する前に、`Game.unity` とプレハブをその名前で検索してください。シーンは約12.5万行のYAMLなので、全体を読まずにgrepを使います。日本語は `\uXXXX` の形で保存されていることがあります。
 
-スクリプトは `GameObject.Find("Player")` のように、オブジェクトを名前でも探しています（`"GameManager"`、`"Flowchart"`、`"BattleFlowchart"`、`"SaveMenu"` など）。シーン上のオブジェクト名を変えると動かなくなります。
+スクリプトは `GameObject.Find("Player")` のように、オブジェクトを名前でも探しています（`"GameManager"`、`"Flowchart"`、`"BattleFlowchart"` など）。シーン上のオブジェクト名を変えると動かなくなります。
 
 ### ストーリー進行: `turn`
 
-整数 `turn` がストーリー全体を動かします。`turn` を進めるのは独自のFungusコマンド `SetTurn` で、次の順に処理します。
+整数 `turn` がストーリー全体を動かします。正本は `GameManager` で、変える入口は `GameManager.ChangeTurn` だけです。Flowchartの変数 `turn` を更新し、`onTurnUpdate` を発火するところまでをまとめて行います。Flowchartからは、独自のFungusコマンド `SetTurn` がこれを呼びます。
 
-1. Flowchartの変数を更新する
-2. `GameManager.turn` を更新する
-3. プレイヤーの位置を保存する
-4. Fungusのセーブポイントを追加する
-5. `GameManager.onTurnUpdate` を発火する
-
-Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者がずれます。
+ゲームの開始処理は `GameManager.Start` にあり、ロード後なら状態を復元し、そうでなければ `GameStart` ブロックを実行します。
 
 `onTurnUpdate` を受け取るのは次の2つです。
 
 - `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかで、解析は `TurnMessageMap` が行います。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
 - `MissionManager`: そのターンのミッションを表示します。定義は `Assets/Missions/MissionDictionary.asset` にあります。
 
-`GameManager.OnLoad` は、Flowchartから `turn` と位置を復元し、同じイベントを発火します。
+### セーブ
+
+右上の「セーブ」ボタンから手動で保存し、1つのJSONファイル（`Application.persistentDataPath` の `save.json`）に書きます。保存する項目と理由は `docs/save-data.md` にあります。コードは `Assets/Scripts/Save` です。
+
+- `GameSaveData`: 保存する値だけを持つ。項目の意味を変えたら `CurrentVersion` を上げる
+- `SaveCheckpoint`: 保存の規則。イベント中（ブロックの実行、選択肢、戦闘）に保存したら、そのイベントが始まる直前の状態を使う
+- `GameStateService`: 各所から状態を集め、各所へ戻す
+- `StoryObjectRegistry`: Flowchartが表示、位置、見た目を変えるオブジェクトの登録簿。対象を増やしたらシーンの `GameSave` に登録する（漏れは `GameSceneTests` が検出する）
+- `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード
+- `ManualSaveMenu`: メニュー。`CapturesClick` がtrueの間、会話、インタラクト、攻撃はクリックを無視する
+
+`FungusManager` はロードでシーンを読み込み直しても残ります。画面の暗転や音量など、そこに残る状態は `GameSaveService` が戻します。
 
 ### インタラクト
 
@@ -112,7 +118,7 @@ Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者
 - マップに置く: `WorldItem` に `itemId` を設定する
 - 会話で渡す: Fungusの `InvokeMethod` から `ItemCollectionService.CollectItem(id)` を呼ぶ
 
-IDは0から連番で、保存形式の都合により31までです。取得状況は `ItemCollection` が持ち、取得するたびに `PlayerPrefs` へ保存されます。ただし、物語が毎回最初から始まるのに合わせ、起動時は空から始めます（引き継ぐと、シャベルを取れず進行不能になります）。
+IDは0から連番です。取得状況は `ItemCollection` が持ち、セーブデータの一部として保存されます。最初から始めると空です。
 
 ## ブランチ運用
 
