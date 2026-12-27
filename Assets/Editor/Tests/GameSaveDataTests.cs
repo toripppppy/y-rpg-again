@@ -5,8 +5,8 @@ public class GameSaveDataTests
     private static GameSaveData Valid()
     {
         var data = new GameSaveData { turn = 3 };
-        data.storyObjects.Add(new StoryObjectSaveData { id = "a" });
-        data.storyObjects.Add(new StoryObjectSaveData { id = "b" });
+        data.optionalEnemies.Add(new OptionalEnemySaveData { id = "a" });
+        data.optionalEnemies.Add(new OptionalEnemySaveData { id = "b" });
         return data;
     }
 
@@ -33,10 +33,10 @@ public class GameSaveDataTests
     }
 
     [Test]
-    public void 同じIDのオブジェクトが2つあると復元に使えない()
+    public void 同じIDの敵が2つあると復元に使えない()
     {
         var data = Valid();
-        data.storyObjects[1].id = "a";
+        data.optionalEnemies[1].id = "a";
         Assert.IsNotNull(data.FindProblem());
     }
 }

@@ -29,11 +29,7 @@ public class SaveFileRepositoryTests
         data.player = new PlayerSaveData { name = "勇者\"改\"", level = 50, xp = 5, x = -1.25f, y = 30.5f };
         data.collectedItemIds.AddRange(new[] { 0, 3, 8 });
         data.music = new MusicSaveData { clip = "floor2", loop = true };
-        data.storyObjects.Add(new StoryObjectSaveData
-        {
-            id = "Pachi", active = true, x = 0.5f, y = -26.5f, sprite = "pachi_1", alpha = 0.25f,
-            fireOnCollision = true
-        });
+        data.optionalEnemies.Add(new OptionalEnemySaveData { id = "Reaper", present = true });
 
         Assert.IsFalse(repository.Exists);
         repository.Save(data);
@@ -41,7 +37,7 @@ public class SaveFileRepositoryTests
         Assert.IsTrue(repository.TryLoad(out GameSaveData loaded, out string problem), problem);
         Assert.AreEqual(UnityEngine.JsonUtility.ToJson(data), UnityEngine.JsonUtility.ToJson(loaded));
         Assert.AreEqual("勇者\"改\"", loaded.player.name);
-        Assert.AreEqual(-26.5f, loaded.storyObjects[0].y);
+        Assert.IsTrue(loaded.optionalEnemies[0].present);
     }
 
     [Test]
