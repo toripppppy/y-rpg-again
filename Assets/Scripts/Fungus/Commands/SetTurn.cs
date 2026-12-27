@@ -17,8 +17,6 @@ namespace Fungus
     {
         [SerializeField]protected AnyVariableAndDataPair anyVar = new AnyVariableAndDataPair();
 
-        [SerializeField]protected bool isSavePoint = true;
-
         protected GameManager gameManager;
 
         private void Start() {
@@ -26,46 +24,16 @@ namespace Fungus
             gameManager = gameManagerObject.GetComponent<GameManager>();
         }
                
-        protected virtual void DoSetOperation()
-        {
-            if (anyVar.variable == null)
-            {
-                return;
-            }
-
-            anyVar.SetOp(SetOperator.Assign);
-        }
-
         #region Public members
 
         public override void OnEnter()
         {
-            if (gameManager == null)
-            {
-                Continue();
-            }
-
-            DoSetOperation();
-
-            // == ターン更新時にまとめて行う処理 == //
             int turn = (int)anyVar.data.integerData;
-            
+
             // デバッグ用
             print($"-- Turn {turn} --");
-            
-            gameManager.SetTurn(turn);
-            gameManager.OnSave();
 
-            // セーブポイントを作成
-            if (isSavePoint)
-            {
-                var saveManager = FungusManager.Instance.SaveManager;
-                saveManager.AddSavePoint($"Turn_{turn}", $"Start of Turn {turn}");
-            }
-
-            gameManager.InvokeOnTurnUpdate();
-            // == == //
-
+            gameManager.ChangeTurn(turn);
             Continue();
         }
 

@@ -11,14 +11,10 @@ using Object = UnityEngine.Object;
 
 public class GameLaunchTests
 {
-    private const string TestSaveKey = "y_rpg_launch_test";
-    private const string ItemKey = "CollectItemBit";
 
     // 再生開始時にC#の状態が初期化されるため、値はSessionStateで引き継ぐ
     private const string Recording = "GameLaunchTests.Recording";
     private const string Errors = "GameLaunchTests.Errors";
-    private const string HadItemKey = "GameLaunchTests.HadItemKey";
-    private const string ItemBit = "GameLaunchTests.ItemBit";
 
     // Awake/Startのエラーも拾えるよう、読み込み直後から記録する
     [InitializeOnLoadMethod]
@@ -37,27 +33,19 @@ public class GameLaunchTests
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
 
-        // 実際のセーブデータを読み書き・削除しないよう、テスト専用のキーに替える（シーンは保存しない）
-        var saveMenu = new SerializedObject(FindSaveMenu());
-        saveMenu.FindProperty("saveDataKey").stringValue = TestSaveKey;
-        saveMenu.ApplyModifiedPropertiesWithoutUndo();
-
-        SessionState.SetBool(HadItemKey, PlayerPrefs.HasKey(ItemKey));
-        SessionState.SetInt(ItemBit, PlayerPrefs.GetInt(ItemKey, 0));
-        PlayerPrefs.SetInt(ItemKey, 0b111111111); // 前回すべて取得した状態から始める
         SessionState.SetString(Errors, "");
         SessionState.SetBool(Recording, true);
 
         yield return new EnterPlayMode();
 
         Assert.IsTrue(Application.isPlaying);
-        Assert.AreEqual(TestSaveKey, PrivateAccess.Get<string>(FindSaveMenu(), "saveDataKey"));
 
         float end = Time.realtimeSinceStartup + 3f;
         int startFrame = Time.frameCount;
         while (Time.realtimeSinceStartup < end) yield return null;
 
         Assert.Greater(Time.frameCount, startFrame + 10, "ゲームが進んでいない");
+        Assert.AreEqual(1, Object.FindObjectOfType<GameManager>().GetCurrentTurn(), "物語が始まっていない");
 
         string errors = SessionState.GetString(Errors, "");
         Assert.IsEmpty(errors, errors);
@@ -70,7 +58,7 @@ public class GameLaunchTests
         CheckConversationCanRestart();
     }
 
-    // 物語は毎回最初から始まるため、前回の取得状況が残ると、シャベルを取れず進行不能になる
+    // 最初から始めたときに取得済みだと、シャベルを取れず進行不能になる
     private static void CheckItemsAreReset()
     {
         var service = Object.FindObjectOfType<ItemCollectionService>();
@@ -79,7 +67,7 @@ public class GameLaunchTests
         foreach (WorldItem item in items)
         {
             int id = PrivateAccess.Get<int>(item, "itemId");
-            Assert.IsFalse(service.HasCollected(id), $"マップのアイテム {id} が前回から取得済みのまま");
+            Assert.IsFalse(service.HasCollected(id), $"マップのアイテム {id} が最初から取得済みになっている");
         }
     }
 
@@ -106,23 +94,12 @@ public class GameLaunchTests
         player.SetActive(wasActive);
     }
 
-    // SaveMenuは無効になっていることがあるため、無効なものも含めて探す
-    private static SaveMenu FindSaveMenu()
-    {
-        SaveMenu saveMenu = Object.FindObjectOfType<SaveMenu>(true);
-        Assert.IsNotNull(saveMenu, "SaveMenuが見つからない");
-        return saveMenu;
-    }
-
     [UnityTearDown]
     public IEnumerator TearDown()
     {
         if (Application.isPlaying) yield return new ExitPlayMode();
 
         SessionState.SetBool(Recording, false);
-        SaveManager.Delete(TestSaveKey);
-        if (SessionState.GetBool(HadItemKey, false)) PlayerPrefs.SetInt(ItemKey, SessionState.GetInt(ItemBit, 0));
-        else PlayerPrefs.DeleteKey(ItemKey);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
     }
 }

@@ -54,7 +54,7 @@ public class AttackManager : MonoBehaviour
             pointer.transform.localPosition = Vector2.Lerp(startPosition, endPosition, animationCurve.Evaluate(rate));
 
             // 右クリック
-            if (Input.GetMouseButton(0))
+            if (Input.GetMouseButton(0) && !ManualSaveMenu.CapturesClick)
             {
                 FinishAttack();
             }

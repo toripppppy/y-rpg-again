@@ -17,9 +17,21 @@ public class WorldItem : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         messageTrigger = GetComponent<MessageTrigger>();
+        itemCollectionService.Restored += HideIfCollected;
+    }
+
+    private void OnDestroy()
+    {
+        itemCollectionService.Restored -= HideIfCollected;
     }
 
     private void Start()
+    {
+        HideIfCollected();
+    }
+
+    // 取得済みのまま表示すると、もう一度拾えて物語が前のターンに戻ってしまう
+    private void HideIfCollected()
     {
         if (itemCollectionService.HasCollected(itemId))
             Disable();

@@ -1,7 +1,7 @@
 #!/bin/bash
 # コンパイルとEditModeテストを実行し、結果の要約を表示する
 #   scripts/test.sh                    すべて実行
-#   scripts/test.sh MessageUpdaterTests   名前で絞り込む（-testFilterに渡す）
+#   scripts/test.sh SaveCheckpointTests   名前で絞り込む（-testFilterに渡す）
 # 終了コード: 0=成功 / 0以外=コンパイルエラー、テスト失敗、実行できなかった
 # 別の場所のUnityを使うときは、環境変数UNITYに実行ファイルを指定する
 set -u

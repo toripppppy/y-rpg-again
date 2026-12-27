@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2094827918355497746}
   - component: {fileID: 2094827918355497747}
   - component: {fileID: 5712974382996569100}
-  - component: {fileID: 3753819723432344219}
   - component: {fileID: 875756675914614279}
   - component: {fileID: 2094827918355497745}
   - component: {fileID: 2094827918355497758}
@@ -85,22 +84,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   isEnemy: 0
+  dontChangeCanMove: 0
   message: 
+  isTalking: 0
   onBattleEndMessage: 
---- !u!114 &3753819723432344219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2094827918355497756}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73f5373d63c9d4dddba719903390aff5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  messageTrigger: {fileID: 5712974382996569100}
-  messageList: []
 --- !u!114 &875756675914614279
 MonoBehaviour:
   m_ObjectHideFlags: 0

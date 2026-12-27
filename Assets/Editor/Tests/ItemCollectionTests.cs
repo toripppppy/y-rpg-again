@@ -3,19 +3,12 @@ using UnityEngine;
 
 public class ItemCollectionTests
 {
-    private const string Key = "CollectItemBit";
-
     private Texture2D texture;
     private Sprite sprite;
-    private bool hadKey;
-    private int savedBit;
 
     [SetUp]
     public void SetUp()
     {
-        // PlayerPrefsは実際のゲームと共有されるため、必ず元に戻す
-        hadKey = PlayerPrefs.HasKey(Key);
-        savedBit = PlayerPrefs.GetInt(Key, 0);
         texture = new Texture2D(1, 1);
         sprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.zero);
     }
@@ -23,9 +16,6 @@ public class ItemCollectionTests
     [TearDown]
     public void TearDown()
     {
-        if (hadKey) PlayerPrefs.SetInt(Key, savedBit);
-        else PlayerPrefs.DeleteKey(Key);
-        PlayerPrefs.Save();
         Object.DestroyImmediate(sprite);
         Object.DestroyImmediate(texture);
     }
@@ -54,17 +44,30 @@ public class ItemCollectionTests
     }
 
     [Test]
-    public void 保存されたビット列から取得状況を読み込む()
+    public void 取得済みのIDから復元し続きを取得できる()
     {
-        PlayerPrefs.SetInt(Key, 0b101);
-        CollectionAssert.AreEquivalent(new[] { 0, 2 }, new PlayerPrefsItemRepository().Load().CollectedItemIds);
+        ItemCollection collection = ItemCollection.Restore(new[] { 0, 8, 40 });
+        collection.Collect(CreateItem(3));
+        CollectionAssert.AreEquivalent(new[] { 0, 3, 8, 40 }, collection.CollectedItemIds);
     }
 
     [Test]
-    public void 保存した取得状況を読み戻せる()
+    public void 復元すると前の取得状況は残らず通知される()
     {
-        var repository = new PlayerPrefsItemRepository();
-        repository.Save(ItemCollection.Restore(new[] { 0, 8, 31 }));
-        CollectionAssert.AreEquivalent(new[] { 0, 8, 31 }, repository.Load().CollectedItemIds);
+        var gameObject = new GameObject("ItemCollectionTests");
+        try
+        {
+            var service = gameObject.AddComponent<ItemCollectionService>();
+            int notified = 0;
+            service.Restored += () => notified++;
+            service.Restore(new[] { 1, 2 });
+            service.Restore(new[] { 5 });
+            CollectionAssert.AreEquivalent(new[] { 5 }, service.CollectedItemIds);
+            Assert.AreEqual(2, notified);
+        }
+        finally
+        {
+            Object.DestroyImmediate(gameObject);
+        }
     }
 }

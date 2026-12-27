@@ -1,22 +1,26 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// Unity composition and presentation adapter for the item collection use cases.
-/// Domain state is held by ItemCollection; persistence is handled by PlayerPrefsItemRepository.
+/// Domain state is held by ItemCollection. 取得状況はセーブデータの一部として保存する。
 /// </summary>
 public class ItemCollectionService : MonoBehaviour
 {
     [SerializeField] private ItemDictionary itemDictionary;
 
-    private PlayerPrefsItemRepository itemRepository;
-    private ItemCollection itemCollection;
+    private ItemCollection itemCollection = new ItemCollection();
 
-    private void Awake()
+    /// <summary>セーブデータから取得状況を復元したときに発生する。</summary>
+    public event Action Restored;
+
+    public IReadOnlyCollection<int> CollectedItemIds => itemCollection.CollectedItemIds;
+
+    public void Restore(IEnumerable<int> itemIds)
     {
-        itemRepository = new PlayerPrefsItemRepository();
-        // 物語は起動のたびに最初から始まるため、取得状況も引き継がない。
-        // 途中から再開できるようにするときは、itemRepository.Load() に替える。
-        itemCollection = new ItemCollection();
+        itemCollection = ItemCollection.Restore(itemIds);
+        Restored?.Invoke();
     }
 
     public bool CollectItem(int itemId)
@@ -27,11 +31,7 @@ public class ItemCollectionService : MonoBehaviour
             return false;
         }
 
-        if (!itemCollection.Collect(item))
-            return false;
-
-        itemRepository.Save(itemCollection);
-        return true;
+        return itemCollection.Collect(item);
     }
 
     public bool HasCollected(int itemId)

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,6 +9,12 @@ public class InteractionTrigger : MonoBehaviour
 
     [Tooltip("当たり判定内に入っただけでイベントを発火するか")]
     public bool fireOnCollision;
+
+    /// <summary>
+    /// インタラクトによって何かが起こる直前に発生する。
+    /// onInteractの中では、会話より先にアイテムを取得することがあるため、それより前に知らせる。
+    /// </summary>
+    public static event Action EventStarting;
 
     // インタラクト時に発動されるイベント
     public UnityEvent onInteract = new UnityEvent();
@@ -28,8 +35,9 @@ public class InteractionTrigger : MonoBehaviour
         {
             // クリックでイベントを発動
             // fireOnCollision == trueの時、自動的に発動
-            if (Input.GetMouseButtonDown(0) || fireOnCollision)
+            if ((Input.GetMouseButtonDown(0) && !ManualSaveMenu.CapturesClick) || fireOnCollision)
             {
+                EventStarting?.Invoke();
                 onInteract.Invoke();
                 interacted = true;
                 
