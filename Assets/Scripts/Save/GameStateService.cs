@@ -87,11 +87,10 @@ public sealed class GameStateService : MonoBehaviour
 
     private static MusicSaveData CaptureMusic()
     {
-        // MusicManagerは、1つ目のAudioSourceをBGMに使う
-        AudioSource source = FungusManager.Instance.MusicManager.GetComponent<AudioSource>();
-        return source.clip == null
+        MusicManager musicManager = FungusManager.Instance.MusicManager;
+        return musicManager.RequestedMusic == null
             ? new MusicSaveData()
-            : new MusicSaveData { clip = source.clip.name, loop = source.loop };
+            : new MusicSaveData { clip = musicManager.RequestedMusic.name, loop = musicManager.RequestedLoop };
     }
 
     private void RestoreMusic(MusicSaveData music)

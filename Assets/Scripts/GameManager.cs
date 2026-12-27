@@ -8,7 +8,10 @@ public class GameManager : MonoBehaviour
     private const string FirstBlock = "GameStart";
 
     [SerializeField] private Flowchart flowchart;
-    [SerializeField] private int turn;
+    [SerializeField] private GameSaveService gameSave;
+
+    // 0は、物語がまだ始まっていないことを表す
+    private int turn;
 
     public UnityEvent onTurnUpdate = new UnityEvent();
 
@@ -16,6 +19,7 @@ public class GameManager : MonoBehaviour
     {
         // Flowchartのコマンドや各部品がStartで準備を終えるのを待つ
         yield return null;
+        if (gameSave.RestorePending()) yield break;
         flowchart.ExecuteBlock(FirstBlock);
     }
 

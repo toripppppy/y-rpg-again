@@ -23,6 +23,19 @@ internal static class PrivateAccess
         }
     }
 
+    public static void Set(object target, string name, object value)
+    {
+        // 基底クラスのprivateは、そのクラスから探さないと見つからない
+        for (Type type = target.GetType(); type != null; type = type.BaseType)
+        {
+            FieldInfo field = type.GetField(name, Flags);
+            if (field == null) continue;
+            field.SetValue(target, value);
+            return;
+        }
+        throw new MissingFieldException(target.GetType().Name, name);
+    }
+
     public static T Get<T>(object target, string name)
     {
         FieldInfo field = target.GetType().GetField(name, Flags);

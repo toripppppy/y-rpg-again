@@ -1,7 +1,11 @@
+using System;
 using UnityEngine;
 using Fungus;
 
 public class EnemyController : MonoBehaviour {
+    /// <summary>敵と接触して戦闘が始まる直前に発生する。</summary>
+    public static event Action EventStarting;
+
     private NPCAnimController animController;
 
     [SerializeField] private MessageTrigger messageTrigger;
@@ -127,6 +131,7 @@ public class EnemyController : MonoBehaviour {
 
     public void Encountered()
     {
+        EventStarting?.Invoke();
         SetSelfAsEnemy();
         StartBattle();
     }
