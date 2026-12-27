@@ -55,6 +55,43 @@ public class GameSceneTests
     }
 
     [Test]
+    public void ターンを変えるとFlowchartの変数と通知も揃う()
+    {
+        GameManager gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        Flowchart flowchart = GameObject.Find("Flowchart").GetComponent<Flowchart>();
+        int before = gameManager.GetCurrentTurn();
+        int beforeVariable = flowchart.GetIntegerVariable("turn");
+        int notified = 0;
+        UnityAction count = () => notified++;
+        gameManager.onTurnUpdate.AddListener(count);
+        try
+        {
+            gameManager.ChangeTurn(5);
+            Assert.AreEqual(5, gameManager.GetCurrentTurn());
+            Assert.AreEqual(5, flowchart.GetIntegerVariable("turn"));
+            Assert.AreEqual(1, notified);
+        }
+        finally
+        {
+            gameManager.onTurnUpdate.RemoveListener(count);
+            gameManager.ChangeTurn(before);
+            flowchart.SetIntegerVariable("turn", beforeVariable);
+        }
+    }
+
+    [Test]
+    public void SetTurnコマンドはすべてturnを対象にしている()
+    {
+        SetTurn[] commands = All<SetTurn>().ToArray();
+        Assert.Greater(commands.Length, 0, "検査対象が見つからない");
+        foreach (SetTurn command in commands)
+        {
+            var target = PrivateAccess.Get<AnyVariableAndDataPair>(command, "anyVar");
+            Assert.AreEqual("turn", target.variable != null ? target.variable.Key : null, $"itemId {command.ItemId}");
+        }
+    }
+
+    [Test]
     public void ターン別メッセージの書式が正しい()
     {
         var errors = new List<string>();

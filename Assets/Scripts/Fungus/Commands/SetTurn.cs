@@ -26,34 +26,16 @@ namespace Fungus
             gameManager = gameManagerObject.GetComponent<GameManager>();
         }
                
-        protected virtual void DoSetOperation()
-        {
-            if (anyVar.variable == null)
-            {
-                return;
-            }
-
-            anyVar.SetOp(SetOperator.Assign);
-        }
-
         #region Public members
 
         public override void OnEnter()
         {
-            if (gameManager == null)
-            {
-                Continue();
-            }
-
-            DoSetOperation();
-
-            // == ターン更新時にまとめて行う処理 == //
             int turn = (int)anyVar.data.integerData;
-            
+
             // デバッグ用
             print($"-- Turn {turn} --");
-            
-            gameManager.SetTurn(turn);
+
+            gameManager.ChangeTurn(turn);
             gameManager.OnSave();
 
             // セーブポイントを作成
@@ -62,9 +44,6 @@ namespace Fungus
                 var saveManager = FungusManager.Instance.SaveManager;
                 saveManager.AddSavePoint($"Turn_{turn}", $"Start of Turn {turn}");
             }
-
-            gameManager.InvokeOnTurnUpdate();
-            // == == //
 
             Continue();
         }

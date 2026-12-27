@@ -37,15 +37,13 @@ public class GameManager : MonoBehaviour
 
     public void OnLoad()
     {
-        turn = flowchart.GetIntegerVariable("turn");
-        
         float x = flowchart.GetFloatVariable("player_x");
         float y = flowchart.GetFloatVariable("player_y");
 
         player.transform.position = new Vector3(x, y);
 
         // ロード時にも一度ターン更新イベントを発生させる
-        InvokeOnTurnUpdate();
+        ChangeTurn(flowchart.GetIntegerVariable("turn"));
     }
 
     public void SendFungusMessage(string message)
@@ -54,14 +52,14 @@ public class GameManager : MonoBehaviour
         flowchart.SendFungusMessage(message);
     }
 
-    // GameManagerのターンを同期する処理
-    public void SetTurn(int _turn)
+    /// <summary>
+    /// ターンを変える唯一の入口。ターンの正本はGameManagerで、
+    /// Flowchartの変数は、ブロック内の分岐で使うための写し。
+    /// </summary>
+    public void ChangeTurn(int newTurn)
     {
-        turn = _turn;
-    }
-
-    public void InvokeOnTurnUpdate()
-    {
+        turn = newTurn;
+        flowchart.SetIntegerVariable("turn", newTurn);
         onTurnUpdate.Invoke();
     }
 }
