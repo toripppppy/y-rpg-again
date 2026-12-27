@@ -98,7 +98,7 @@ public class ForestTests
             {
                 count++;
                 string[] missing = kinds[tree.Key.kind].Except(tree.Select(p => p.name))
-                    .Where(name => !IsHiddenByWall(tree.Key.corner, name, kinds[tree.Key.kind])).ToArray();
+                    .Where(name => !IsHiddenBySouthWall(tree.Key.corner, name)).ToArray();
                 if (missing.Length > 0)
                     broken.Add($"{set} {tree.Key.kind} 左上{tree.Key.corner} 不足: {string.Join(", ", missing)}");
             }
@@ -156,18 +156,12 @@ public class ForestTests
         return GameObject.Find("TreeGrid/" + name).GetComponent<Tilemap>();
     }
 
-    // 南の壁の裏に根がある木は、壁（角の木では東西の壁も）に隠れる部分を塗らない
-    private bool IsHiddenByWall(Vector3Int corner, string name, string[] pieces)
+    // 南の壁の裏に生えた木は、壁に隠れる部分を塗らない
+    private bool IsHiddenBySouthWall(Vector3Int corner, string name)
     {
-        int height = pieces.Max(piece => CornerOffset(PieceName.Match(piece)).y) + 1;
-        Vector3 root = PieceCenter(corner + Vector3Int.down * (height - 1));
-        Vector3 center = PieceCenter(corner - CornerOffset(PieceName.Match(name)));
-        return root.y < Forest.yMin && ground.HasTile(ground.WorldToCell(center));
-    }
-
-    private static Vector3 PieceCenter(Vector3Int cell)
-    {
-        return FindTreeMap("BackLeaves").GetCellCenterWorld(cell);
+        Vector3 center = FindTreeMap("BackLeaves")
+            .GetCellCenterWorld(corner - CornerOffset(PieceName.Match(name)));
+        return center.y < Forest.yMin && ground.HasTile(ground.WorldToCell(center));
     }
 
     // タイルのマスから、木の左上のマスまでの差
