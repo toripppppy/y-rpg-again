@@ -1,0 +1,114 @@
+# CLAUDE.md
+
+このファイルは、Claude Code (claude.ai/code) がこのリポジトリで作業するときの手引きです。
+
+Unity **2021.3.20f1** で作られた、見下ろし型の2DストーリーRPGです。会話、ストーリー進行、バトルの流れは [Fungus](https://github.com/snozbot/fungus) で動いており、ライブラリ本体は `Assets/Fungus` に同梱しています。コードのコメント、コミットメッセージ、ゲーム内テキストは日本語です。
+
+## コマンド
+
+実行前に、Unityエディタでこのプロジェクトを閉じてください。1つのプロジェクトを同時に複数のUnityで開くことはできません。また、有効なUnityライセンスが必要です（Unity Hubでサインイン）。ライセンスがないと、コンパイルを始める前に `No valid Unity Editor license found` と出て、終了コード1で止まります。
+
+```sh
+UNITY=/Applications/Unity/Hub/Editor/2021.3.20f1/Unity.app/Contents/MacOS/Unity
+
+# コンパイル確認: ログの "error CS" を探す
+"$UNITY" -batchmode -nographics -quit -projectPath "$PWD" -logFile Logs/compile.log
+
+# テスト実行（-quit は付けない。テスト前に終了することがある）
+"$UNITY" -batchmode -nographics -projectPath "$PWD" -runTests -testPlatform EditMode \
+  -testResults "$PWD/Logs/editmode.xml" -logFile Logs/test.log
+
+# テストを1つだけ実行するときは、次を追加する
+#   -testFilter "クラス名.メソッド名"
+```
+
+| 終了コード | コンパイル確認 | テスト実行 |
+|---|---|---|
+| 0 | 成功 | すべて成功 |
+| 1 | コンパイルエラー | - |
+| 2 | - | 失敗したテストがある |
+
+クローン直後の初回は `Library/` を作るため、1分以上かかります。2回目以降は数秒から十数秒です。
+
+lintの設定とビルド用スクリプトはまだありません。
+
+## テスト
+
+```sh
+scripts/test.sh                      # コンパイルと全テスト。結果の要約を表示し、成功なら0を返す
+scripts/test.sh MessageUpdaterTests  # クラス名やテスト名で絞り込む
+```
+
+テストは `Assets/Editor/Tests/` にあります。
+
+- 単体テスト: 計算や書式解析など、C#だけで完結する処理
+- `GameSceneTests`: `Game.unity` の設定ミス（メッセージの受け手、Fungusから呼ぶメソッド、アイテムIDなど）
+- `GameLaunchTests`: 実際にゲームを起動し、数秒間エラーが出ないこと
+
+守ること:
+
+- **`Assets/Scripts` にasmdefを追加しない。** Fungusの `InvokeMethod` は、呼び出し先の型を `Assembly-CSharp` というアセンブリ名込みでシーンに保存しています。アセンブリ名が変わると、呼び出し先が見つからなくなります。テストは `Assets/Editor` 以下にあれば、asmdefなしでゲームのスクリプトを参照できます。
+- 保留（`Ignore`）のテストは、修正するか未決定の不具合候補です。直したら保留を外してください。テストを通すために期待値を緩めないでください。
+- `PlayerPrefs` とFungusのセーブデータは、手元で遊ぶゲームと共有されます。テストで触るときは、元に戻すか専用のキーを使ってください。
+
+## 全体の仕組み
+
+### ロジックの多くはC#ではなくシーンにある
+
+ビルド対象のシーンは `Assets/Scenes/Game.unity` だけです。この中にFungusのFlowchartが2つあり、FlowchartのブロックとC#のコンポーネントが互いに呼び合っています。
+
+- `Flowchart`: ストーリーと会話（約100ブロック）。変数 `turn`、`player_x`、`player_y`、`player_name` がセーブ対象の状態です。
+- `BattleFlowchart`: バトルの流れ。変数（`enemy`、`damage`、`is_critical`、`is_battle_ended`、`on_end_message` など）で `BattleManager` と値を受け渡します。
+
+そのため、コード上で呼び出し元がないC#メソッドも、FlowchartやUnityEventから使われていることがあります。publicメソッド、シリアライズされたフィールド、Fungusのメッセージ、Flowchartの変数を改名・削除する前に、`Game.unity` とプレハブをその名前で検索してください。シーンは約12.5万行のYAMLなので、全体を読まずにgrepを使います。日本語は `\uXXXX` の形で保存されていることがあります。
+
+スクリプトは `GameObject.Find("Player")` のように、オブジェクトを名前でも探しています（`"GameManager"`、`"Flowchart"`、`"BattleFlowchart"`、`"SaveMenu"` など）。シーン上のオブジェクト名を変えると動かなくなります。
+
+### ストーリー進行: `turn`
+
+整数 `turn` がストーリー全体を動かします。`turn` を進めるのは独自のFungusコマンド `SetTurn` で、次の順に処理します。
+
+1. Flowchartの変数を更新する
+2. `GameManager.turn` を更新する
+3. プレイヤーの位置を保存する
+4. Fungusのセーブポイントを追加する
+5. `GameManager.onTurnUpdate` を発火する
+
+Flowchartの変数と `GameManager.turn` の片方だけを変えると、両者がずれます。
+
+`onTurnUpdate` を受け取るのは次の2つです。
+
+- `MessageUpdater`: NPCが送るFungusメッセージを切り替えます。`messageList` の書式は `message[2:5]`（両端を含む範囲）、`message[2,6,8]`、`message[2]` のいずれかです。現在のターンに対応する項目がなければメッセージは空になり、そのNPCは反応しません。
+- `MissionManager`: そのターンのミッションを表示します。
+
+`GameManager.OnLoad` は、Flowchartから `turn` と位置を復元し、同じイベントを発火します。
+
+### インタラクト
+
+`InteractionTrigger` は、プレイヤーが当たり判定の中でクリックすると `onInteract` を発火します。`fireOnCollision` が有効なら、入っただけで発火します。
+
+`MessageTrigger` はこれを継承し、Flowchartに `message` を送ってプレイヤーの移動を止めます。実行中のブロックがなくなると、移動を再開します。`DontStopTalkOnce()` を呼ぶと、もう1回分の会話が終わるまで待ちます。NPC、アイテム、敵はすべてこの仕組みを使っています。
+
+### バトル
+
+1. `EnemyController` は、当たり判定に**2回目**に入ったときにバトルを始めます。敵の当たり判定は二重で、外側が発見と追跡、内側が接触用です。
+2. 敵は自身の情報を `BattleFlowchart` の変数に書き込み、`MessageTrigger.InvokeBlock()` を呼びます。敵（`isEnemy`）の `message` は、常に `encounter` で上書きされます。
+3. `BattleFlowchart` が `BattleManager` を使ってターンを進めます。`AttackManager` はタイミングバーを動かし、クリックされると `attacked` を送ります。`CriticalManager` は当たり判定の重なりでクリティカルを判定します。
+
+敵ごとのステータスは `EntityStatus`、タイミングバーの設定は `EnemySetting` にあります。攻撃力は `BattleManager` に直接書かれています。
+
+### 独自のFungusコマンド
+
+`Assets/Scripts/Fungus/Commands` にあります。名前空間は `Fungus` ですが、同梱ライブラリとは別のものです。`OnEnter()` のどの経路でも、`Continue()` をちょうど1回呼んでください（コールバックからでも構いません）。呼ばないとブロックが止まり、2回呼ぶと余分に進みます。
+
+### アイテム
+
+`ItemManager` は、先頭から `numberOfItems` 個の子オブジェクトを順番にアイテムとして扱います。`Item.itemId` は、その添字と、取得状況を表すビット列の位置を兼ねています。子の順番、`itemId`、`numberOfItems` を必ず揃えてください。
+
+取得状況は終了時に `PlayerPrefs` へ保存されますが、現在は `Awake` で毎回リセットされるため、次回の起動には引き継がれません。
+
+## リポジトリの注意点
+
+- `Assets/Fonts/` は容量が大きいためgitの管理外です。クローンしただけではフォントが揃いません。
+- `UserSettings/` は `.gitignore` に入っていますが、一部のファイルは今も追跡されています。エディタを開くと、無関係な差分が出ることがあります。
+- アセットは、対応する `.meta` ファイルと一緒にコミットしてください。参照には `.meta` 内のGUIDが使われます。

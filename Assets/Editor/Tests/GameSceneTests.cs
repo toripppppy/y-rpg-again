@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Fungus;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+
+// Game.unityの設定ミスを検査する。シーンは開くだけで、保存しない
+public class GameSceneTests
+{
+    private const string ScenePath = "Assets/Scenes/Game.unity";
+
+    // 既知の不具合候補。直したらここと下のIgnoreを外す
+    private static readonly string[] KnownMissingMessages = { "nanasi1" };
+
+    private Scene scene;
+
+    [OneTimeSetUp]
+    public void OpenScene()
+    {
+        scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+    }
+
+    [OneTimeTearDown]
+    public void CloseScene()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+    }
+
+    [Test]
+    public void スクリプトの欠落がない()
+    {
+        var errors = All<Transform>()
+            .Where(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) > 0)
+            .Select(t => PathOf(t));
+        AssertNoErrors(errors);
+    }
+
+    [TestCase("Player")]
+    [TestCase("GameManager")]
+    [TestCase("Flowchart")]
+    [TestCase("BattleFlowchart")]
+    [TestCase("Items")]
+    [TestCase("MainUICanvas")]
+    [TestCase("InputField")]
+    [TestCase("SaveMenu", Ignore = "既知の不具合候補: 無効になっているため、ShowMainUIコマンドが何もしない。意図的か要確認")]
+    public void スクリプトが名前で探すオブジェクトがある(string name)
+    {
+        Assert.IsNotNull(GameObject.Find(name), $"有効な '{name}' がシーンにない");
+    }
+
+    [Test]
+    public void ターン別メッセージの書式が正しい()
+    {
+        var errors = new List<string>();
+        int count = 0;
+        foreach (var updater in All<MessageUpdater>())
+        {
+            foreach (string text in updater.messageList)
+            {
+                count++;
+                Match match = Regex.Match(text, @"^[^\[\]]+\[(?:\d+|(\d+):(\d+)|\d+(?:,\d+)+)\]$");
+                bool reversed = match.Groups[1].Success
+                    && int.Parse(match.Groups[1].Value) > int.Parse(match.Groups[2].Value);
+                if (!match.Success || reversed) errors.Add($"{PathOf(updater)}: '{text}'");
+            }
+        }
+        Assert.Greater(count, 0, "検査対象が見つからない");
+        AssertNoErrors(errors);
+    }
+
+    [Test]
+    public void 送るメッセージに受け手がある()
+    {
+        AssertNoErrors(MissingReceivers().Where(e => !KnownMissingMessages.Contains(e.Key)).Select(e => e.Value));
+    }
+
+    [Test]
+    [Ignore("既知の不具合候補: ターン27のnanasi1を受け取るイベントがない。修正するか要判断")]
+    public void 送るメッセージに受け手がある_既知の候補()
+    {
+        AssertNoErrors(MissingReceivers().Select(e => e.Value));
+    }
+
+    [Test]
+    public void Fungusから呼ぶメソッドが存在する()
+    {
+        var errors = new List<string>();
+        InvokeMethod[] commands = All<InvokeMethod>().ToArray();
+        Assert.Greater(commands.Length, 0, "検査対象が見つからない");
+
+        foreach (InvokeMethod command in commands)
+        {
+            var target = PrivateAccess.Get<GameObject>(command, "targetObject");
+            string typeName = PrivateAccess.Get<string>(command, "targetComponentAssemblyName");
+            string methodName = PrivateAccess.Get<string>(command, "targetMethod");
+            var parameters = PrivateAccess.Get<InvokeMethodParameter[]>(command, "methodParameters");
+            string label = $"{PathOf(command)} (itemId {command.ItemId}): {typeName} {methodName}";
+
+            Type type = ReflectionHelper.GetType(typeName);
+            Component component = target != null && type != null ? target.GetComponent(type) : null;
+            if (component == null)
+            {
+                errors.Add(label + " -> 対象のコンポーネントがない");
+                continue;
+            }
+
+            Type[] types = parameters.Select(p => ReflectionHelper.GetType(p.objValue.typeAssemblyname)).ToArray();
+            if (types.Contains(null) || UnityEventBase.GetValidMethodInfo(component, methodName, types) == null)
+            {
+                errors.Add(label + " -> メソッドがない、または引数が合わない");
+            }
+        }
+        AssertNoErrors(errors);
+    }
+
+    [Test]
+    public void アイテムの並びとIDが一致する()
+    {
+        ItemManager manager = All<ItemManager>().Single();
+        Transform parent = manager.transform;
+        Assert.GreaterOrEqual(parent.childCount, manager.numberOfItems, "子オブジェクトが足りない");
+
+        for (int i = 0; i < manager.numberOfItems; i++)
+        {
+            Item item = parent.GetChild(i).GetComponent<Item>();
+            Assert.IsNotNull(item, $"{i}番目の子にItemがない");
+            Assert.AreEqual(i, item.itemId, $"{item.name} のitemIdが並び順と違う");
+        }
+        Assert.AreEqual(manager.numberOfItems, All<Item>().Count(), "ItemManagerが管理していないItemがある");
+    }
+
+    // 受け手のないメッセージを (メッセージ名, 説明) で返す
+    private List<KeyValuePair<string, string>> MissingReceivers()
+    {
+        var story = ReceivedMessages("Flowchart");
+        var battle = ReceivedMessages("BattleFlowchart");
+        var missing = new List<KeyValuePair<string, string>>();
+        int count = 0;
+
+        void Check(ICollection<string> receivers, string message, Component sender)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            count++;
+            if (!receivers.Contains(message))
+            {
+                missing.Add(new KeyValuePair<string, string>(message, $"{PathOf(sender)}: '{message}' の受け手がない"));
+            }
+        }
+
+        foreach (var trigger in All<MessageTrigger>())
+        {
+            if (PrivateAccess.Get<bool>(trigger, "isEnemy"))
+            {
+                Check(battle, "encounter", trigger);
+                Check(story.Union(battle).ToList(), trigger.onBattleEndMessage, trigger);
+            }
+            else
+            {
+                Check(story, trigger.message, trigger);
+            }
+        }
+        foreach (var updater in All<MessageUpdater>())
+        {
+            foreach (string text in updater.messageList) Check(story, text.Split('[')[0], updater);
+        }
+
+        Assert.Greater(count, 0, "検査対象が見つからない");
+        return missing;
+    }
+
+    private static List<string> ReceivedMessages(string flowchartName)
+    {
+        return GameObject.Find(flowchartName).GetComponents<MessageReceived>()
+            .Select(r => PrivateAccess.Get<string>(r, "message")).ToList();
+    }
+
+    // 無効なオブジェクトも含めて集める
+    private IEnumerable<T> All<T>() where T : Component
+    {
+        return scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true));
+    }
+
+    private static string PathOf(Component component)
+    {
+        string path = component.name;
+        for (Transform t = component.transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
+        return path;
+    }
+
+    private static void AssertNoErrors(IEnumerable<string> errors)
+    {
+        string[] list = errors.ToArray();
+        Assert.IsEmpty(list, string.Join("\n", list));
+    }
+}
