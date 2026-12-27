@@ -89555,6 +89555,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1799485656}
   - component: {fileID: 1799485655}
+  - component: {fileID: 1799485657}
   m_Layer: 0
   m_Name: GameSave
   m_TagString: Untagged
@@ -89632,6 +89633,30 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 25
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1799485657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799485654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a6d8c466b6d446690ecbfba606dd85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameManager: {fileID: 102385939}
+  flowchart: {fileID: 600660564}
+  storyObjects: {fileID: 1799485655}
+  items: {fileID: 1894130926}
+  player: {fileID: 1139731384}
+  playerProfile: {fileID: 988483970}
+  xpBar: {fileID: 692686173}
+  cameraController: {fileID: 1507479492}
+  talkSayDialog: {fileID: 2111088146}
+  mainUICanvas: {fileID: 1820157054}
+  eventCanvas: {fileID: 1734594990}
+  battleCanvas: {fileID: 748096482}
 --- !u!1 &1800386977
 GameObject:
   m_ObjectHideFlags: 0

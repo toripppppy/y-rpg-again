@@ -180,6 +180,15 @@ public class GameSceneTests
     }
 
     [Test]
+    public void Flowchartが鳴らすBGMは名前から探せる()
+    {
+        AudioClip[] clips = All<PlayMusic>().Select(c => PrivateAccess.Get<AudioClip>(c, "musicClip"))
+            .Where(c => c != null).Distinct().ToArray();
+        Assert.IsNotEmpty(clips);
+        AssertNoErrors(clips.Where(c => GameStateService.FindMusic(c.name) != c).Select(c => c.name));
+    }
+
+    [Test]
     public void ターン別メッセージの書式が正しい()
     {
         var errors = new List<string>();
