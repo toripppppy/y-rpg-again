@@ -26,6 +26,10 @@ public class GameSaveTests
         GameSaveData data = MiddleOfStory(state);
         state.Restore(data);
         AssertRestored(state, data);
+
+        // 会話の終わりにBGMがフェードで切り替わる途中でも、次の曲を保存する
+        FungusManager.Instance.MusicManager.PlayMusic(GameStateService.FindMusic("jazzy"), true, 1f, 0f);
+        Assert.AreEqual("jazzy", state.Capture().music.clip);
     }
 
     // 起動に時間がかかるため、ロードからイベント中の保存までを1回の起動で続けて確かめる

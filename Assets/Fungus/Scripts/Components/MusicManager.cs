@@ -41,6 +41,10 @@ namespace Fungus
 
         #region Public members
 
+        // y-rpgで追加: フェード中はAudioSourceの曲がまだ替わっていないため、セーブではこちらを使う
+        public AudioClip RequestedMusic { get; private set; }
+        public bool RequestedLoop { get; private set; }
+
         /// <summary>
         /// Plays game music using an audio clip.
         /// One music clip may be played at a time.
@@ -51,6 +55,9 @@ namespace Fungus
             {
                 return;
             }
+
+            RequestedMusic = musicClip;
+            RequestedLoop = loop;
 
             if (Mathf.Approximately(fadeDuration, 0f))
             {
@@ -175,6 +182,7 @@ namespace Fungus
         /// </summary>
         public virtual void StopMusic()
         {
+            RequestedMusic = null;
             audioSourceMusic.Stop();
             audioSourceMusic.clip = null;
         }
