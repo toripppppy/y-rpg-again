@@ -101,7 +101,7 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 - `GameStateService`: 各所から状態を集め、各所へ戻す
 - `OptionalEnemyRegistry`: 倒すかどうかがプレイヤー次第で、ターンから決まらない敵の登録簿
 - `AutoSaveTrigger`: オートセーブの規則。ターンの変化を覚えておき、出来事が終わったら1回だけ保存する。ロードで届いた通知では保存しない
-- `AutoSaveIndicator`: 「AUTO SAVING...」の表示
+- `AutoSaveIndicator`: 「AUTO SAVING...」と「AUTO SAVE COMPLETE!」の表示
 - `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード。タイトルから本編へ移る `BeginGame` も同じ仕組みを使う
 - `SaveSlots`: 手動とオートの2つの保存先。起動時は、後に保存した方から始める
 - `ManualSaveMenu`: メニュー。`CapturesClick` がtrueの間、会話、インタラクト、攻撃はクリックを無視する

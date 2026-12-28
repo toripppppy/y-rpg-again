@@ -95,6 +95,15 @@ public class GameSceneTests
     }
 
     [Test]
+    public void オートセーブの表示は1行に収まる()
+    {
+        var label = Object.FindObjectOfType<AutoSaveIndicator>().GetComponentInChildren<TMPro.TMP_Text>();
+        foreach (string text in new[] { AutoSaveIndicator.TextAt(0f, true),
+            AutoSaveIndicator.TextAt(AutoSaveIndicator.Duration(true), true), AutoSaveIndicator.TextAt(0f, false) })
+            Assert.LessOrEqual(label.GetPreferredValues(text, 9999f, 9999f).x, label.rectTransform.rect.width, text);
+    }
+
+    [Test]
     public void SetTurnコマンドはすべてturnを対象にしている()
     {
         SetTurn[] commands = All<SetTurn>().ToArray();
