@@ -90,13 +90,17 @@ public class GameSaveTests
 
         var group = Object.FindObjectOfType<AutoSaveIndicator>().GetComponent<CanvasGroup>();
         float brightest = 0f;
-        float end = Time.realtimeSinceStartup + 5f;
-        while (Time.realtimeSinceStartup < end && (brightest < 0.5f || group.alpha > 0f))
+        bool completed = false;
+        float end = Time.realtimeSinceStartup + 10f;
+        while (Time.realtimeSinceStartup < end && (!completed || group.alpha > 0f))
         {
+            completed |= group.alpha > 0.5f
+                && group.GetComponentInChildren<TMPro.TMP_Text>().text == "AUTO SAVE COMPLETE!";
             brightest = Mathf.Max(brightest, group.alpha);
             yield return null;
         }
         Assert.Greater(brightest, 0.5f, "表示が出ない");
+        Assert.IsTrue(completed, "完了の表示が出ない");
         Assert.AreEqual(0f, group.alpha, "表示が消えない");
 
         // ロードでターンの通知が届いても、オートセーブはしない

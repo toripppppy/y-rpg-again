@@ -7,14 +7,17 @@ using UnityEngine;
 /// </summary>
 public sealed class AutoSaveIndicator : MonoBehaviour
 {
-    private const float VisibleSeconds = 3f;
+    private const float SavingSeconds = 3f;
     private const int Blinks = 3;
+    private const float CompleteSeconds = 2f;
+    private const float CompleteFadeSeconds = 0.4f;
+    private const float FailedSeconds = 3f;
 
     [SerializeField] private GameSaveService gameSave;
     [SerializeField] private CanvasGroup group;
     [SerializeField] private TMP_Text label;
 
-    private float elapsed = VisibleSeconds;
+    private float elapsed = float.PositiveInfinity;
     private bool succeeded;
 
     private void OnEnable()
@@ -31,26 +34,44 @@ public sealed class AutoSaveIndicator : MonoBehaviour
     private void Show(bool success)
     {
         succeeded = success;
-        label.text = success ? "AUTO SAVING..." : "AUTO SAVE FAILED";
         elapsed = 0f;
+        label.text = TextAt(elapsed, succeeded);
     }
 
     // メニューを開いて時間が止まっていても、表示は進める
     private void Update()
     {
-        if (elapsed >= VisibleSeconds) return;
+        if (float.IsPositiveInfinity(elapsed)) return;
 
         elapsed += Time.unscaledDeltaTime;
+        label.text = TextAt(elapsed, succeeded);
         group.alpha = AlphaAt(elapsed, succeeded);
+        if (elapsed >= Duration(succeeded)) elapsed = float.PositiveInfinity;
+    }
+
+    public static float Duration(bool success)
+    {
+        return success ? SavingSeconds + CompleteSeconds : FailedSeconds;
+    }
+
+    public static string TextAt(float seconds, bool success)
+    {
+        if (!success) return "AUTO SAVE FAILED";
+        return seconds < SavingSeconds ? "AUTO SAVING..." : "AUTO SAVE COMPLETE!";
     }
 
     /// <summary>
-    /// 成功は、透明から始まり透明で終わる滑らかな点滅。失敗は、見落とさないよう点滅させない。
+    /// 成功は、滑らかに点滅した後、完了の文字を浮かび上がらせて消す。文字は透明な間に切り替わる。
+    /// 失敗は、見落とさないよう点滅させない。
     /// </summary>
     public static float AlphaAt(float seconds, bool success)
     {
-        if (seconds >= VisibleSeconds) return 0f;
+        if (seconds >= Duration(success)) return 0f;
         if (!success) return 1f;
-        return 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * Blinks * seconds / VisibleSeconds);
+        if (seconds < SavingSeconds)
+            return 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * Blinks * seconds / SavingSeconds);
+
+        float shown = seconds - SavingSeconds;
+        return Mathf.SmoothStep(0f, 1f, Mathf.Min(shown, CompleteSeconds - shown) / CompleteFadeSeconds);
     }
 }
