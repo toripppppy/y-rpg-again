@@ -17,8 +17,6 @@ public sealed class SaveSlots
     public SaveFileRepository Manual { get; }
     public SaveFileRepository Auto { get; }
 
-    public bool AnyExists => Manual.Exists || Auto.Exists;
-
     /// <summary>
     /// 読み込めるもののうち、後に保存した方を返す。どちらも読み込めなければ、problemに理由を入れる。
     /// </summary>

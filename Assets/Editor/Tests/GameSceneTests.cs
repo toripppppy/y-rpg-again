@@ -76,6 +76,13 @@ public class GameSceneTests
     }
 
     [Test]
+    public void ビルドはタイトルから始まりゲーム本編を含む()
+    {
+        CollectionAssert.AreEqual(new[] { "Assets/Scenes/Title.unity", ScenePath },
+            EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path));
+    }
+
+    [Test]
     public void セーブとアイテムのボタンは同じ大きさで並ぶ()
     {
         var save = PrivateAccess.Get<UnityEngine.UI.Button>(Object.FindObjectOfType<ManualSaveMenu>(), "openButton");

@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Flowchart flowchart;
     [SerializeField] private GameSaveService gameSave;
-    [SerializeField] private StartMenu startMenu;
 
     // 0は、物語がまだ始まっていないことを表す
     private int turn;
@@ -22,14 +21,8 @@ public class GameManager : MonoBehaviour
         yield return null;
         if (gameSave.RestorePending()) yield break;
 
-        yield return startMenu.WaitForChoice();
-        if (startMenu.Chosen != null)
-        {
-            gameSave.Restore(startMenu.Chosen);
-            yield break;
-        }
-
         flowchart.ExecuteBlock(FirstBlock);
+        gameSave.ShowScreen();
     }
 
     public int GetCurrentTurn()

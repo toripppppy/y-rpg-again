@@ -31,7 +31,7 @@ public class GameLaunchTests
     [UnityTest]
     public IEnumerator ゲームを起動して数秒間エラーが出ない()
     {
-        EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
+        EditorSceneManager.OpenScene("Assets/Scenes/Title.unity", OpenSceneMode.Single);
 
         SessionState.SetString(Errors, "");
         SessionState.SetBool(Recording, true);
@@ -40,6 +40,13 @@ public class GameLaunchTests
         yield return new EnterPlayMode();
 
         Assert.IsTrue(Application.isPlaying);
+
+        // セーブがないときは、続きからを選べない
+        for (int i = 0; i < 5; i++) yield return null;
+        var title = Object.FindObjectOfType<TitleScreen>();
+        Assert.IsFalse(PrivateAccess.Get<Button>(title, "continueButton").interactable);
+        PrivateAccess.Get<Button>(title, "newGameButton").onClick.Invoke();
+        while (title != null) yield return null;
 
         float end = Time.realtimeSinceStartup + 3f;
         int startFrame = Time.frameCount;
