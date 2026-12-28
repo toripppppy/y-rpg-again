@@ -14,7 +14,8 @@ public class ForestTests
     // 森の床の範囲と、南の出入口
     private static readonly Rect Forest = Rect.MinMaxRect(-20f, -7f, -12f, 5f);
     private static readonly Vector2 Entrance = new Vector2(-14f, -9f);
-    private const float Step = 0.25f;
+    // 体がぎりぎり通れる隙間も見つけられる細かさ
+    private const float Step = 0.0625f;
 
     // 木は32x32のタイルを組み合わせて表す。重なる木は、奥（Back）と手前（Front）の組に塗り分ける
     private static readonly string[] Sets = { "Back", "Front" };
@@ -98,7 +99,7 @@ public class ForestTests
             {
                 count++;
                 string[] missing = kinds[tree.Key.kind].Except(tree.Select(p => p.name))
-                    .Where(name => !IsHiddenBySouthWall(tree.Key.corner, name)).ToArray();
+                    .Where(name => !IsHiddenBySouthWall(tree.Key.corner, name, kinds[tree.Key.kind])).ToArray();
                 if (missing.Length > 0)
                     broken.Add($"{set} {tree.Key.kind} 左上{tree.Key.corner} 不足: {string.Join(", ", missing)}");
             }
@@ -156,12 +157,15 @@ public class ForestTests
         return GameObject.Find("TreeGrid/" + name).GetComponent<Tilemap>();
     }
 
-    // 南の壁の裏に生えた木は、壁に隠れる部分を塗らない
-    private bool IsHiddenBySouthWall(Vector3Int corner, string name)
+    // 南の壁の裏に生えた木は、壁に隠れる部分を塗らない。木の中心が隠れる段は、横にはみ出す影も塗らない
+    private bool IsHiddenBySouthWall(Vector3Int corner, string name, string[] pieces)
     {
-        Vector3 center = FindTreeMap("BackLeaves")
-            .GetCellCenterWorld(corner - CornerOffset(PieceName.Match(name)));
-        return center.y < Forest.yMin && ground.HasTile(ground.WorldToCell(center));
+        Tilemap trees = FindTreeMap("BackLeaves");
+        Vector3Int cell = corner - CornerOffset(PieceName.Match(name));
+        int width = pieces.Max(piece => -CornerOffset(PieceName.Match(piece)).x) + 1;
+        var middle = new Vector3Int(corner.x + width / 2, cell.y, 0);
+        return trees.GetCellCenterWorld(cell).y < Forest.yMin
+            && new[] { cell, middle }.Any(c => ground.HasTile(ground.WorldToCell(trees.GetCellCenterWorld(c))));
     }
 
     // タイルのマスから、木の左上のマスまでの差
@@ -218,7 +222,7 @@ public class ForestTests
                 Vector2 to = from + direction * Step;
                 // 南の廊下は森の検査に関係ないので、手前で止める
                 if (to.y < Entrance.y || reached.Contains(to) || IsBlocked(to)) continue;
-                Assert.Less(reached.Count, 10000, "森の外へ際限なく出られる");
+                Assert.Less(reached.Count, 40000, "森の外へ際限なく出られる");
                 reached.Add(to);
                 next.Enqueue(to);
             }
