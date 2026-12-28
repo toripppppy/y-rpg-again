@@ -88,24 +88,15 @@ public sealed class ManualSaveMenu : MonoBehaviour
     private void Load()
     {
         // 成功するとシーンごと読み込み直され、このメニューも閉じる
-        if (!gameSave.TryLoad(out string message)) resultText.text = message;
+        if (!gameSave.TryLoad(GameSaveService.Slots.Manual, out string message)) resultText.text = message;
         ClearSelection();
     }
 
     private void ShowSavedData()
     {
-        bool canLoad = GameSaveService.Repository.TryLoad(out GameSaveData data, out string problem);
+        bool canLoad = GameSaveService.Slots.Manual.TryLoad(out GameSaveData data, out string problem);
         loadButton.interactable = canLoad;
-        if (!canLoad)
-        {
-            savedDataText.text = problem;
-            return;
-        }
-
-        string player = string.IsNullOrEmpty(data.player.name)
-            ? "名前未登録"
-            : $"{data.player.name}  Lv.{data.player.level}";
-        savedDataText.text = $"{data.savedAt}\n{player}";
+        savedDataText.text = canLoad ? SaveSummary.Describe(data) : problem;
     }
 
     // 選択されたままだと、会話を送るキーでもう一度ボタンが押される

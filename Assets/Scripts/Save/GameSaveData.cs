@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 /// <summary>
 /// 1回分のセーブデータ。Unityのシーンに依存しない値だけを持つ。
@@ -12,12 +13,23 @@ public sealed class GameSaveData
     public const int CurrentVersion = 2;
 
     public int version = CurrentVersion;
+    // 保存した時刻。文字の順に並べると、時刻の順になる
     public string savedAt = "";
     public int turn;
     public PlayerSaveData player = new PlayerSaveData();
     public List<int> collectedItemIds = new List<int>();
     public MusicSaveData music = new MusicSaveData();
     public List<OptionalEnemySaveData> optionalEnemies = new List<OptionalEnemySaveData>();
+
+    public void MarkSaved(DateTime time)
+    {
+        savedAt = time.ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture);
+    }
+
+    public bool IsSavedAfter(GameSaveData other)
+    {
+        return string.CompareOrdinal(savedAt, other.savedAt) > 0;
+    }
 
     /// <summary>
     /// 復元に使える内容かを確かめる。使えない場合は理由を返し、使える場合はnullを返す。

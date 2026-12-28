@@ -36,6 +36,7 @@ public class GameLaunchTests
         SessionState.SetString(Errors, "");
         SessionState.SetBool(Recording, true);
 
+        TestSaves.Use();
         yield return new EnterPlayMode();
 
         Assert.IsTrue(Application.isPlaying);
@@ -98,6 +99,7 @@ public class GameLaunchTests
     public IEnumerator TearDown()
     {
         if (Application.isPlaying) yield return new ExitPlayMode();
+        TestSaves.Release();
 
         SessionState.SetBool(Recording, false);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
