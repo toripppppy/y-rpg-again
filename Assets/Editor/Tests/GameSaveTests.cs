@@ -46,26 +46,22 @@ public class GameSaveTests
         GameSaveData newer = MiddleOfStory(new GameSaveData());
         newer.savedAt = "2026/12/28 10:00:01";
         GameSaveService.Slots.Auto.Save(newer);
+
+        EditorSceneManager.OpenScene("Assets/Scenes/Title.unity", OpenSceneMode.Single);
         yield return new EnterPlayMode();
         for (int i = 0; i < 10; i++) yield return null;
 
-        var menu = Object.FindObjectOfType<StartMenu>();
-        Assert.IsTrue(menu.IsOpen, "選ぶ画面が出ていない");
-        Assert.AreEqual(0, Object.FindObjectOfType<GameManager>().GetCurrentTurn(), "選ぶ前に物語が始まっている");
-        Assert.AreEqual(0f, Time.timeScale, "選ぶ前にゲームが動いている");
-        StringAssert.Contains("2026/12/28 10:00:01", PrivateAccess.Get<TMPro.TMP_Text>(menu, "savedDataText").text);
+        var title = Object.FindObjectOfType<TitleScreen>();
+        StringAssert.Contains("2026/12/28 10:00:01", PrivateAccess.Get<TMPro.TMP_Text>(title, "savedDataText").text);
 
-        Click(menu, "continueButton");
-        for (int i = 0; i < 5; i++) yield return null;
-        Assert.IsFalse(menu.IsOpen);
-        Assert.AreEqual(1f, Time.timeScale);
+        yield return ClickDuringUpdate(title, "continueButton");
+        yield return WaitForGame();
         GameSaveService.Slots.Auto.TryLoad(out GameSaveData expected, out _);
         AssertRestored(Object.FindObjectOfType<GameStateService>(), expected);
         Assert.IsEmpty(GameObject.Find("Flowchart").GetComponent<Flowchart>().GetExecutingBlocks());
 
-        // ゲーム中のロードでは、選ぶ画面を出さない
+        // ゲーム中のロードでは、タイトルに戻らない
         yield return Load();
-        Assert.IsFalse(Object.FindObjectOfType<StartMenu>().IsOpen);
         Assert.AreEqual(3, Object.FindObjectOfType<GameManager>().GetCurrentTurn());
     }
 
@@ -117,23 +113,18 @@ public class GameSaveTests
     [UnityTest]
     public IEnumerator セーブが壊れていても最初から始められる()
     {
-        EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
+        EditorSceneManager.OpenScene("Assets/Scenes/Title.unity", OpenSceneMode.Single);
         TestSaves.Use();
         Directory.CreateDirectory(TestSaves.SaveDirectory);
         File.WriteAllText(Path.Combine(TestSaves.SaveDirectory, "save.json"), "{ 壊れた");
         yield return new EnterPlayMode();
         for (int i = 0; i < 10; i++) yield return null;
 
-        var menu = Object.FindObjectOfType<StartMenu>();
-        Assert.IsTrue(menu.IsOpen);
-        Assert.IsFalse(PrivateAccess.Get<UnityEngine.UI.Button>(menu, "continueButton").interactable);
-        yield return ClickDuringUpdate(menu, "newGameButton");
-        for (int i = 0; i < 5; i++)
-        {
-            Assert.IsTrue(menu.IsOpen || GameObject.Find("BattleCanvas") == null, "選んだ直後に戦闘画面が見える");
-            yield return null;
-        }
-        Assert.IsFalse(menu.IsOpen);
+        var title = Object.FindObjectOfType<TitleScreen>();
+        Assert.IsFalse(PrivateAccess.Get<UnityEngine.UI.Button>(title, "continueButton").interactable);
+        yield return ClickDuringUpdate(title, "newGameButton");
+        yield return WaitForGame();
+        Assert.AreEqual(0f, ScreenDarkness(), "画面が隠れたままになっている");
         Assert.AreEqual(1, Object.FindObjectOfType<GameManager>().GetCurrentTurn(), "物語が始まっていない");
         Assert.IsTrue(GameSaveService.Slots.Manual.Exists, "手動セーブが消えている");
 
@@ -143,8 +134,25 @@ public class GameSaveTests
             "最初の会話が表示されていない");
     }
 
+    // 本編のシーンは、準備が済むまで戦闘画面が有効になっている。その間は画面を隠しておく
+    private static IEnumerator WaitForGame()
+    {
+        while (Object.FindObjectOfType<GameManager>() == null) yield return null;
+        for (int i = 0; i < 5; i++)
+        {
+            Assert.IsTrue(GameObject.Find("BattleCanvas") == null || ScreenDarkness() == 1f, "準備中の戦闘画面が見える");
+            yield return null;
+        }
+        Assert.IsNull(GameObject.Find("BattleCanvas"));
+    }
+
+    private static float ScreenDarkness()
+    {
+        return PrivateAccess.Get<float>(FungusManager.Instance.CameraManager, "fadeAlpha");
+    }
+
     // 実際のクリックは、フレームの途中のUpdateで処理される。
-    // テストから直接押すとフレームの外になり、時間を止めた影響を見落とす
+    // テストから直接押すとフレームの外になり、処理の順番の不具合を見落とす
     private static IEnumerator ClickDuringUpdate(MonoBehaviour menu, string button)
     {
         PlayerLoopSystem original = PlayerLoop.GetCurrentPlayerLoop();

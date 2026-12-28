@@ -8,11 +8,12 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public sealed class GameSaveService : MonoBehaviour
 {
+    private const string GameScene = "Game";
     private const float FadeInSeconds = 0.5f;
 
     // シーンを読み込み直した後に復元するデータ。シーンをまたぐためstaticで持つ
     private static GameSaveData pendingData;
-    private static float pendingVolume;
+    private static float? pendingVolume;
     private static SaveSlots slots;
 
     [SerializeField] private GameManager gameManager;
@@ -37,9 +38,6 @@ public sealed class GameSaveService : MonoBehaviour
         get => slots ??= SaveSlots.Default;
         set => slots = value;
     }
-
-    /// <summary>ロードのためにシーンを読み込み直していて、まだ復元していない間はtrue。</summary>
-    public static bool IsLoading => pendingData != null;
 
     private void OnEnable()
     {
@@ -116,6 +114,18 @@ public sealed class GameSaveService : MonoBehaviour
     }
 
     /// <summary>
+    /// タイトル画面からゲーム本編へ移る。dataがnullなら最初から始める。
+    /// </summary>
+    public static void BeginGame(GameSaveData data)
+    {
+        pendingData = data;
+        pendingVolume = null;
+        // 本編のシーンは、準備が済むまで戦闘画面などが見えてしまう
+        HideScreen();
+        SceneManager.LoadScene(GameScene);
+    }
+
+    /// <summary>
     /// 読み込めたら、シーンを最初の状態に戻してから復元する。できなければ、messageに理由を入れる。
     /// </summary>
     public bool TryLoad(SaveFileRepository source, out string message)
@@ -135,7 +145,7 @@ public sealed class GameSaveService : MonoBehaviour
     }
 
     /// <summary>
-    /// ロードによる読み込み直しなら、状態を復元してtrueを返す。
+    /// 続きから始める場合やロードした場合は、状態を復元してtrueを返す。
     /// 全部品のStartが済んでから呼ぶ。
     /// </summary>
     public bool RestorePending()
@@ -144,24 +154,27 @@ public sealed class GameSaveService : MonoBehaviour
 
         GameSaveData data = pendingData;
         pendingData = null;
-        Restore(data);
-
-        // 音量は設定なので、ロードする前のものを引き継ぐ
-        settingMenu.volumeSlider.value = pendingVolume;
-        settingMenu.OnVolumeChanged();
-        return true;
-    }
-
-    /// <summary>
-    /// 読み込み直した直後や起動した直後の、物語が始まる前のシーンに状態を戻す。
-    /// </summary>
-    public void Restore(GameSaveData data)
-    {
         HideScreen();
         gameState.Restore(data);
         // 復元でターンの通知が届くが、進んだわけではない
         autoSave.Cancel();
         FungusManager.Instance.CameraManager.Fade(0f, FadeInSeconds, null);
+
+        // 音量は設定なので、ロードする前のものを引き継ぐ
+        if (pendingVolume.HasValue)
+        {
+            settingMenu.volumeSlider.value = pendingVolume.Value;
+            settingMenu.OnVolumeChanged();
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// シーンを切り替える前に隠した画面を、すぐに見せる。
+    /// </summary>
+    public void ShowScreen()
+    {
+        FungusManager.Instance.CameraManager.Fade(0f, 0f, null);
     }
 
     private static void HideScreen()

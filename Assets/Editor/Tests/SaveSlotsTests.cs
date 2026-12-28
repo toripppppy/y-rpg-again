@@ -54,13 +54,11 @@ public class SaveSlotsTests
     [Test]
     public void どちらも読めなければ理由を返す()
     {
-        Assert.IsFalse(slots.AnyExists);
         Assert.IsFalse(slots.TryLoadLatest(out _, out string missing));
         Assert.IsNotEmpty(missing);
 
         Directory.CreateDirectory(directory);
         File.WriteAllText(Path.Combine(directory, "autosave.json"), "{ 壊れた");
-        Assert.IsTrue(slots.AnyExists);
         Assert.IsFalse(slots.TryLoadLatest(out GameSaveData data, out string broken));
         Assert.IsNull(data);
         Assert.AreNotEqual(missing, broken);
