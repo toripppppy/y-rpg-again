@@ -13,7 +13,7 @@ public sealed class GameSaveService : MonoBehaviour
     // シーンを読み込み直した後に復元するデータ。シーンをまたぐためstaticで持つ
     private static GameSaveData pendingData;
     private static float pendingVolume;
-    private static SaveFileRepository repository;
+    private static SaveSlots slots;
 
     [SerializeField] private GameStateService gameState;
     [SerializeField] private Flowchart flowchart;
@@ -27,11 +27,14 @@ public sealed class GameSaveService : MonoBehaviour
     private readonly SaveCheckpoint checkpoint = new SaveCheckpoint();
 
     /// <summary>保存先。テストでは、実際のセーブデータに触れないよう差し替える。</summary>
-    public static SaveFileRepository Repository
+    public static SaveSlots Slots
     {
-        get => repository ??= new SaveFileRepository(SaveFileRepository.DefaultPath);
-        set => repository = value;
+        get => slots ??= SaveSlots.Default;
+        set => slots = value;
     }
+
+    /// <summary>ロードのためにシーンを読み込み直していて、まだ復元していない間はtrue。</summary>
+    public static bool IsLoading => pendingData != null;
 
     private void OnEnable()
     {
@@ -80,7 +83,8 @@ public sealed class GameSaveService : MonoBehaviour
 
         try
         {
-            Repository.Save(data);
+            data.MarkSaved(DateTime.Now);
+            Slots.Manual.Save(data);
         }
         catch (Exception exception)
         {
@@ -96,18 +100,16 @@ public sealed class GameSaveService : MonoBehaviour
     /// <summary>
     /// 読み込めたら、シーンを最初の状態に戻してから復元する。できなければ、messageに理由を入れる。
     /// </summary>
-    public bool TryLoad(out string message)
+    public bool TryLoad(SaveFileRepository source, out string message)
     {
-        if (!Repository.TryLoad(out GameSaveData data, out message)) return false;
+        if (!source.TryLoad(out GameSaveData data, out message)) return false;
 
         pendingData = data;
         pendingVolume = settingMenu.volumeSlider.value;
 
         // FungusManagerはシーンをまたいで残る。動いている演出を止め、復元が済むまで画面を隠す
         LeanTween.cancelAll();
-        CameraManager cameraManager = FungusManager.Instance.CameraManager;
-        cameraManager.ScreenFadeTexture = CameraManager.CreateColorTexture(Color.black, 32, 32);
-        cameraManager.Fade(1f, 0f, null);
+        HideScreen();
         FungusManager.Instance.MusicManager.StopAmbiance();
 
         SceneManager.LoadScene(gameObject.scene.name);
@@ -124,13 +126,28 @@ public sealed class GameSaveService : MonoBehaviour
 
         GameSaveData data = pendingData;
         pendingData = null;
-        gameState.Restore(data);
+        Restore(data);
 
         // 音量は設定なので、ロードする前のものを引き継ぐ
         settingMenu.volumeSlider.value = pendingVolume;
         settingMenu.OnVolumeChanged();
-
-        FungusManager.Instance.CameraManager.Fade(0f, FadeInSeconds, null);
         return true;
+    }
+
+    /// <summary>
+    /// 読み込み直した直後や起動した直後の、物語が始まる前のシーンに状態を戻す。
+    /// </summary>
+    public void Restore(GameSaveData data)
+    {
+        HideScreen();
+        gameState.Restore(data);
+        FungusManager.Instance.CameraManager.Fade(0f, FadeInSeconds, null);
+    }
+
+    private static void HideScreen()
+    {
+        CameraManager cameraManager = FungusManager.Instance.CameraManager;
+        cameraManager.ScreenFadeTexture = CameraManager.CreateColorTexture(Color.black, 32, 32);
+        cameraManager.Fade(1f, 0f, null);
     }
 }

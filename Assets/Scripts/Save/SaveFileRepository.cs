@@ -14,8 +14,6 @@ public sealed class SaveFileRepository
         this.path = path;
     }
 
-    public static string DefaultPath => Path.Combine(Application.persistentDataPath, "save.json");
-
     public bool Exists => File.Exists(path);
 
     /// <summary>

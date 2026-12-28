@@ -1,4 +1,3 @@
-using System;
 using Fungus;
 using UnityEngine;
 
@@ -34,7 +33,6 @@ public sealed class GameStateService : MonoBehaviour
         Vector3 position = player.transform.position;
         var data = new GameSaveData
         {
-            savedAt = DateTime.Now.ToString("yyyy/MM/dd HH:mm"),
             turn = gameManager.GetCurrentTurn(),
             player = new PlayerSaveData { x = position.x, y = position.y },
             music = CaptureMusic(),
