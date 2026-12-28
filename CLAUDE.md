@@ -94,12 +94,14 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 
 ### セーブ
 
-右上の「セーブ」ボタンから手動で保存し、`Application.persistentDataPath` の `save.json` に書きます。オートセーブ用の保存先は、別の `autosave.json` です。起動時にどちらかがあれば、続きからか最初からかを選ぶ画面を出します。保存する項目と理由は `docs/save-data.md` にあります。コードは `Assets/Scripts/Save` です。
+右上のセーブアイコンから手動で保存し、`Application.persistentDataPath` の `save.json` に書きます。ターンが変わると、その出来事が終わったときに別の `autosave.json` へオートセーブします。起動時にどちらかがあれば、続きからか最初からかを選ぶ画面を出します。保存する項目と理由は `docs/save-data.md` にあります。コードは `Assets/Scripts/Save` です。
 
 - `GameSaveData`: 保存する値だけを持つ。項目の意味を変えたら `CurrentVersion` を上げる
 - `SaveCheckpoint`: 保存の規則。イベント中（ブロックの実行、選択肢、戦闘）に保存したら、そのイベントが始まる直前の状態を使う
 - `GameStateService`: 各所から状態を集め、各所へ戻す
 - `OptionalEnemyRegistry`: 倒すかどうかがプレイヤー次第で、ターンから決まらない敵の登録簿
+- `AutoSaveTrigger`: オートセーブの規則。ターンの変化を覚えておき、出来事が終わったら1回だけ保存する。ロードで届いた通知では保存しない
+- `AutoSaveIndicator`: 「AUTO SAVING...」の表示
 - `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード
 - `SaveSlots`: 手動とオートの2つの保存先。起動時は、後に保存した方から始める
 - `StartMenu`: 起動時の選択画面。`GameManager.Start` が選択を待つ

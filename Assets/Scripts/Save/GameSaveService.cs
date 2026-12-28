@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// 手動セーブとロードの窓口。イベント中かどうかを見張り、保存すべき状態を選んでファイルに書く。
+/// セーブとロードの窓口。イベント中かどうかを見張り、保存すべき状態を選んでファイルに書く。
 /// </summary>
 public sealed class GameSaveService : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public sealed class GameSaveService : MonoBehaviour
     private static float pendingVolume;
     private static SaveSlots slots;
 
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private GameStateService gameState;
     [SerializeField] private Flowchart flowchart;
     [SerializeField] private Flowchart battleFlowchart;
@@ -25,6 +26,10 @@ public sealed class GameSaveService : MonoBehaviour
     [SerializeField] private GameObject epilogueCanvas;
 
     private readonly SaveCheckpoint checkpoint = new SaveCheckpoint();
+    private readonly AutoSaveTrigger autoSave = new AutoSaveTrigger();
+
+    /// <summary>オートセーブをしたときに発生する。書き込めたらtrueを渡す。</summary>
+    public event Action<bool> AutoSaved;
 
     /// <summary>保存先。テストでは、実際のセーブデータに触れないよう差し替える。</summary>
     public static SaveSlots Slots
@@ -38,12 +43,14 @@ public sealed class GameSaveService : MonoBehaviour
 
     private void OnEnable()
     {
+        gameManager.onTurnUpdate.AddListener(autoSave.TurnChanged);
         InteractionTrigger.EventStarting += HoldStateBeforeEvent;
         EnemyController.EventStarting += HoldStateBeforeEvent;
     }
 
     private void OnDisable()
     {
+        gameManager.onTurnUpdate.RemoveListener(autoSave.TurnChanged);
         InteractionTrigger.EventStarting -= HoldStateBeforeEvent;
         EnemyController.EventStarting -= HoldStateBeforeEvent;
     }
@@ -51,6 +58,8 @@ public sealed class GameSaveService : MonoBehaviour
     private void LateUpdate()
     {
         checkpoint.Observe(IsEventRunning());
+        if (autoSave.TakeDue(checkpoint.InEvent))
+            AutoSaved?.Invoke(TryWrite(Slots.Auto, gameState.Capture()));
     }
 
     private void HoldStateBeforeEvent()
@@ -70,7 +79,7 @@ public sealed class GameSaveService : MonoBehaviour
     }
 
     /// <summary>
-    /// 保存できたらtrueを返す。できなければ、messageに理由を入れる。
+    /// 手動セーブをする。保存できたらtrueを返す。できなければ、messageに理由を入れる。
     /// </summary>
     public bool TrySave(out string message)
     {
@@ -81,20 +90,29 @@ public sealed class GameSaveService : MonoBehaviour
             return false;
         }
 
-        try
+        if (!TryWrite(Slots.Manual, data))
         {
-            data.MarkSaved(DateTime.Now);
-            Slots.Manual.Save(data);
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning("セーブに失敗しました: " + exception, this);
             message = "セーブに失敗しました";
             return false;
         }
 
         message = checkpoint.InEvent ? "セーブしました（いまの出来事が始まる前に戻ります）" : "セーブしました";
         return true;
+    }
+
+    private bool TryWrite(SaveFileRepository destination, GameSaveData data)
+    {
+        try
+        {
+            data.MarkSaved(DateTime.Now);
+            destination.Save(data);
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("セーブに失敗しました: " + exception, this);
+            return false;
+        }
     }
 
     /// <summary>
@@ -141,6 +159,8 @@ public sealed class GameSaveService : MonoBehaviour
     {
         HideScreen();
         gameState.Restore(data);
+        // 復元でターンの通知が届くが、進んだわけではない
+        autoSave.Cancel();
         FungusManager.Instance.CameraManager.Fade(0f, FadeInSeconds, null);
     }
 

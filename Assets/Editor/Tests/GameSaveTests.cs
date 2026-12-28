@@ -69,6 +69,51 @@ public class GameSaveTests
     }
 
     [UnityTest]
+    public IEnumerator プロローグが終わるとオートセーブされ画面に表示が出る()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
+        TestSaves.Use();
+        yield return new EnterPlayMode();
+        yield return CheckAutoSaveAfterPrologue();
+    }
+
+    private static IEnumerator CheckAutoSaveAfterPrologue()
+    {
+        var results = new System.Collections.Generic.List<bool>();
+        Object.FindObjectOfType<GameSaveService>().AutoSaved += results.Add;
+        for (int i = 0; i < 5; i++) yield return null;
+
+        Time.timeScale = 20f;
+        yield return PlayUntilTurn(3);
+        Time.timeScale = 1f;
+        CollectionAssert.AreEqual(new[] { true }, results, "プロローグの終わりに1回だけ保存する");
+        Assert.IsTrue(GameSaveService.Slots.Auto.TryLoad(out GameSaveData data, out string problem), problem);
+        Assert.AreEqual(3, data.turn);
+        Assert.IsFalse(GameSaveService.Slots.Manual.Exists);
+
+        var group = Object.FindObjectOfType<AutoSaveIndicator>().GetComponent<CanvasGroup>();
+        float brightest = 0f;
+        float end = Time.realtimeSinceStartup + 5f;
+        while (Time.realtimeSinceStartup < end && (brightest < 0.5f || group.alpha > 0f))
+        {
+            brightest = Mathf.Max(brightest, group.alpha);
+            yield return null;
+        }
+        Assert.Greater(brightest, 0.5f, "表示が出ない");
+        Assert.AreEqual(0f, group.alpha, "表示が消えない");
+
+        // ロードでターンの通知が届いても、オートセーブはしない
+        var service = Object.FindObjectOfType<GameSaveService>();
+        Assert.IsTrue(service.TryLoad(GameSaveService.Slots.Auto, out string message), message);
+        while (service != null) yield return null;
+        results.Clear();
+        Object.FindObjectOfType<GameSaveService>().AutoSaved += results.Add;
+        for (int i = 0; i < 20; i++) yield return null;
+        Assert.AreEqual(3, Object.FindObjectOfType<GameManager>().GetCurrentTurn());
+        CollectionAssert.IsEmpty(results);
+    }
+
+    [UnityTest]
     public IEnumerator セーブが壊れていても最初から始められる()
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", OpenSceneMode.Single);
@@ -157,7 +202,7 @@ public class GameSaveTests
         Assert.AreEqual(1f, Time.timeScale);
         Assert.IsTrue(Object.FindObjectsOfType<DialogInput>(true).All(i => i.enabled), "会話を送れない");
         Click(menu, "openButton");
-        Click(menu, "loadButton");
+        Click(menu, "manualLoadButton");
         while (menu != null) yield return null;
         for (int i = 0; i < 5; i++) yield return null;
         Assert.AreEqual(1f, Time.timeScale, "ロードした後もゲームが止まっている");
@@ -251,6 +296,15 @@ public class GameSaveTests
                 Time.timeScale = 20f;
                 yield return PlayUntilTurn(endTurn);
                 Time.timeScale = 1f;
+
+                // 出来事が終わると、手動セーブには触れずにオートセーブされる
+                Assert.IsTrue(GameSaveService.Slots.Auto.TryLoad(out GameSaveData auto, out string problem), problem);
+                Assert.AreEqual(endTurn, auto.turn, $"{block} の後のオートセーブ");
+                GameSaveData current = Object.FindObjectOfType<GameStateService>().Capture();
+                current.savedAt = auto.savedAt;
+                Assert.AreEqual(JsonUtility.ToJson(current, true), JsonUtility.ToJson(auto, true));
+                Assert.IsTrue(GameSaveService.Slots.Manual.TryLoad(out GameSaveData manual, out problem), problem);
+                Assert.AreEqual(turn, manual.turn, "手動セーブが上書きされている");
 
                 string played = DescribeStory();
                 SaveAndRead();

@@ -76,6 +76,18 @@ public class GameSceneTests
     }
 
     [Test]
+    public void セーブとアイテムのボタンは同じ大きさで並ぶ()
+    {
+        var save = PrivateAccess.Get<UnityEngine.UI.Button>(Object.FindObjectOfType<ManualSaveMenu>(), "openButton");
+        var saveRect = (RectTransform)save.transform;
+        var itemRect = (RectTransform)GameObject.Find("ItemCanvas/WindowButton").transform;
+        Assert.AreEqual(itemRect.parent, saveRect.parent, "Canvasが違うと、画面の大きさによって大きさがずれる");
+        Assert.AreEqual(itemRect.sizeDelta, saveRect.sizeDelta);
+        Assert.AreEqual(itemRect.anchoredPosition.y, saveRect.anchoredPosition.y);
+        Assert.Less(saveRect.anchoredPosition.x, itemRect.anchoredPosition.x - itemRect.sizeDelta.x);
+    }
+
+    [Test]
     public void SetTurnコマンドはすべてturnを対象にしている()
     {
         SetTurn[] commands = All<SetTurn>().ToArray();
