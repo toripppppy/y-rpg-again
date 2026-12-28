@@ -84,7 +84,7 @@ public class GameSceneTests
         Assert.AreEqual(itemRect.parent, saveRect.parent, "Canvasが違うと、画面の大きさによって大きさがずれる");
         Assert.AreEqual(itemRect.sizeDelta, saveRect.sizeDelta);
         Assert.AreEqual(itemRect.anchoredPosition.y, saveRect.anchoredPosition.y);
-        Assert.Less(saveRect.anchoredPosition.x, itemRect.anchoredPosition.x - itemRect.sizeDelta.x);
+        Assert.Less(itemRect.anchoredPosition.x, saveRect.anchoredPosition.x - saveRect.sizeDelta.x, "アイテム、セーブの順に並ぶ");
     }
 
     [Test]

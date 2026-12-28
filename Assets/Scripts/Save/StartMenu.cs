@@ -14,6 +14,7 @@ public sealed class StartMenu : MonoBehaviour
     [SerializeField] private TMP_Text savedDataText;
 
     private GameSaveData latest;
+    private bool decided;
 
     /// <summary>続きから始めるときのデータ。最初から始めるときはnull。</summary>
     public GameSaveData Chosen { get; private set; }
@@ -23,8 +24,8 @@ public sealed class StartMenu : MonoBehaviour
     // 選ぶ前のゲーム画面が一瞬見えないよう、最初の描画より前に出す
     private void Awake()
     {
-        continueButton.onClick.AddListener(Continue);
-        newGameButton.onClick.AddListener(Close);
+        continueButton.onClick.AddListener(() => Decide(latest));
+        newGameButton.onClick.AddListener(() => Decide(null));
 
         bool needsChoice = !GameSaveService.IsLoading && GameSaveService.Slots.AnyExists;
         panel.SetActive(needsChoice);
@@ -39,18 +40,22 @@ public sealed class StartMenu : MonoBehaviour
 
     public IEnumerator WaitForChoice()
     {
-        while (IsOpen) yield return null;
-    }
+        if (!IsOpen) yield break;
 
-    private void Continue()
-    {
-        Chosen = latest;
-        Close();
-    }
-
-    private void Close()
-    {
+        while (!decided) yield return null;
+        // 選んだフレームでは、まだ時間が進まない。そこで会話を始めると、
+        // 会話ウィンドウが透明なまま、表示し終わったとみなされて消えてしまう
+        yield return null;
+        // 待つ間に後ろのゲーム画面が見えないよう、最後に閉じる
         panel.SetActive(false);
+    }
+
+    private void Decide(GameSaveData chosen)
+    {
+        if (decided) return;
+
+        decided = true;
+        Chosen = chosen;
         Time.timeScale = 1f;
     }
 }

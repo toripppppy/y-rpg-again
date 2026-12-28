@@ -6,6 +6,7 @@ using Fungus;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.LowLevel;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -126,11 +127,45 @@ public class GameSaveTests
         var menu = Object.FindObjectOfType<StartMenu>();
         Assert.IsTrue(menu.IsOpen);
         Assert.IsFalse(PrivateAccess.Get<UnityEngine.UI.Button>(menu, "continueButton").interactable);
-        Click(menu, "newGameButton");
-        for (int i = 0; i < 5; i++) yield return null;
+        yield return ClickDuringUpdate(menu, "newGameButton");
+        for (int i = 0; i < 5; i++)
+        {
+            Assert.IsTrue(menu.IsOpen || GameObject.Find("BattleCanvas") == null, "選んだ直後に戦闘画面が見える");
+            yield return null;
+        }
         Assert.IsFalse(menu.IsOpen);
         Assert.AreEqual(1, Object.FindObjectOfType<GameManager>().GetCurrentTurn(), "物語が始まっていない");
         Assert.IsTrue(GameSaveService.Slots.Manual.Exists, "手動セーブが消えている");
+
+        float end = Time.realtimeSinceStartup + 1f;
+        while (Time.realtimeSinceStartup < end) yield return null;
+        Assert.IsTrue(Object.FindObjectsOfType<SayDialog>().Any(d => d.GetComponent<CanvasGroup>().alpha == 1f),
+            "最初の会話が表示されていない");
+    }
+
+    // 実際のクリックは、フレームの途中のUpdateで処理される。
+    // テストから直接押すとフレームの外になり、時間を止めた影響を見落とす
+    private static IEnumerator ClickDuringUpdate(MonoBehaviour menu, string button)
+    {
+        PlayerLoopSystem original = PlayerLoop.GetCurrentPlayerLoop();
+        PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
+        int update = Array.FindIndex(loop.subSystemList, s => s.type == typeof(UnityEngine.PlayerLoop.Update));
+        bool clicked = false;
+        var click = new PlayerLoopSystem
+        {
+            type = typeof(GameSaveTests),
+            updateDelegate = () =>
+            {
+                if (clicked) return;
+                clicked = true;
+                Click(menu, button);
+            }
+        };
+        loop.subSystemList[update].subSystemList =
+            new[] { click }.Concat(loop.subSystemList[update].subSystemList).ToArray();
+        PlayerLoop.SetPlayerLoop(loop);
+        while (!clicked) yield return null;
+        PlayerLoop.SetPlayerLoop(original);
     }
 
     // 起動に時間がかかるため、ロードからイベント中の保存までを1回の起動で続けて確かめる
