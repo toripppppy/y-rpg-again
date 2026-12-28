@@ -76,6 +76,34 @@ public class GameSceneTests
     }
 
     [Test]
+    public void ビルドはタイトルから始まりゲーム本編を含む()
+    {
+        CollectionAssert.AreEqual(new[] { "Assets/Scenes/Title.unity", ScenePath },
+            EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path));
+    }
+
+    [Test]
+    public void セーブとアイテムのボタンは同じ大きさで並ぶ()
+    {
+        var save = PrivateAccess.Get<UnityEngine.UI.Button>(Object.FindObjectOfType<ManualSaveMenu>(), "openButton");
+        var saveRect = (RectTransform)save.transform;
+        var itemRect = (RectTransform)GameObject.Find("ItemCanvas/WindowButton").transform;
+        Assert.AreEqual(itemRect.parent, saveRect.parent, "Canvasが違うと、画面の大きさによって大きさがずれる");
+        Assert.AreEqual(itemRect.sizeDelta, saveRect.sizeDelta);
+        Assert.AreEqual(itemRect.anchoredPosition.y, saveRect.anchoredPosition.y);
+        Assert.Less(itemRect.anchoredPosition.x, saveRect.anchoredPosition.x - saveRect.sizeDelta.x, "アイテム、セーブの順に並ぶ");
+    }
+
+    [Test]
+    public void オートセーブの表示は1行に収まる()
+    {
+        var label = Object.FindObjectOfType<AutoSaveIndicator>().GetComponentInChildren<TMPro.TMP_Text>();
+        foreach (string text in new[] { AutoSaveIndicator.TextAt(0f, true),
+            AutoSaveIndicator.TextAt(AutoSaveIndicator.Duration(true), true), AutoSaveIndicator.TextAt(0f, false) })
+            Assert.LessOrEqual(label.GetPreferredValues(text, 9999f, 9999f).x, label.rectTransform.rect.width, text);
+    }
+
+    [Test]
     public void SetTurnコマンドはすべてturnを対象にしている()
     {
         SetTurn[] commands = All<SetTurn>().ToArray();

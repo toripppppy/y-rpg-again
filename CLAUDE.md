@@ -46,7 +46,7 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 
 - **`Assets/Scripts` にasmdefを追加しない。** Fungusの `InvokeMethod` は、呼び出し先の型を `Assembly-CSharp` というアセンブリ名込みでシーンに保存しています。アセンブリ名が変わると、呼び出し先が見つからなくなります。テストは `Assets/Editor` 以下にあれば、asmdefなしでゲームのスクリプトを参照できます。
 - 保留（`Ignore`）のテストは、修正するか未決定の不具合候補です。直したら保留を外してください。テストを通すために期待値を緩めないでください。
-- セーブファイルと `PlayerPrefs` は、手元で遊ぶゲームと共有されます。テストでは `GameSaveService.Repository` を一時ファイルに差し替えてください。
+- セーブファイルと `PlayerPrefs` は、手元で遊ぶゲームと共有されます。ゲームを起動するテストでは、再生の前に `TestSaves.Use()`、終わりに `TestSaves.Release()` を呼び、保存先を一時フォルダに差し替えてください。
 
 ## サブエージェント
 
@@ -60,7 +60,7 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 
 ### ロジックの多くはC#ではなくシーンにある
 
-ビルド対象のシーンは `Assets/Scenes/Game.unity` だけです。この中にFungusのFlowchartが2つあり、FlowchartのブロックとC#のコンポーネントが互いに呼び合っています。
+ビルド対象のシーンは、最初に開く `Assets/Scenes/Title.unity`（タイトル画面。`TitleScreen` が選択を受け取るだけ）と、本編の `Assets/Scenes/Game.unity` です。エディタで `Game.unity` を直接再生すると、タイトルを通らずプロローグから始まります。`Game.unity` の中にFungusのFlowchartが2つあり、FlowchartのブロックとC#のコンポーネントが互いに呼び合っています。
 
 - `Flowchart`: ストーリーと会話（約100ブロック）。変数 `turn` と `player_name` は、`GameManager` と `PlayerProfile` が持つ値の写しです。
 - `BattleFlowchart`: バトルの流れ。変数（`enemy`、`damage`、`is_critical`、`is_battle_ended`、`on_end_message` など）で `BattleManager` と値を受け渡します。
@@ -73,7 +73,7 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 
 整数 `turn` がストーリー全体を動かします。正本は `GameManager` で、変える入口は `GameManager.ChangeTurn` だけです。Flowchartの変数 `turn` を更新し、`onTurnUpdate` を発火するところまでをまとめて行います。Flowchartからは、独自のFungusコマンド `SetTurn` がこれを呼びます。
 
-ゲームの開始処理は `GameManager.Start` にあり、ロード後なら状態を復元し、そうでなければ `GameStart` ブロックを実行します。
+ゲームの開始処理は `GameManager.Start` にあり、ロード後や「つづきから」を選んだときは状態を復元し、そうでなければ `GameStart` ブロックを実行します。
 
 `onTurnUpdate` を受け取るのは次の2つです。
 
@@ -94,13 +94,16 @@ scripts/test.sh SaveCheckpointTests  # クラス名やテスト名で絞り込�
 
 ### セーブ
 
-右上の「セーブ」ボタンから手動で保存し、1つのJSONファイル（`Application.persistentDataPath` の `save.json`）に書きます。保存する項目と理由は `docs/save-data.md` にあります。コードは `Assets/Scripts/Save` です。
+右上のセーブアイコンから手動で保存し、`Application.persistentDataPath` の `save.json` に書きます。ターンが変わると、その出来事が終わったときに別の `autosave.json` へオートセーブします。起動時は、タイトル画面で続きからか最初からかを選びます。保存する項目と理由は `docs/save-data.md` にあります。コードは `Assets/Scripts/Save` です。
 
 - `GameSaveData`: 保存する値だけを持つ。項目の意味を変えたら `CurrentVersion` を上げる
 - `SaveCheckpoint`: 保存の規則。イベント中（ブロックの実行、選択肢、戦闘）に保存したら、そのイベントが始まる直前の状態を使う
 - `GameStateService`: 各所から状態を集め、各所へ戻す
 - `OptionalEnemyRegistry`: 倒すかどうかがプレイヤー次第で、ターンから決まらない敵の登録簿
-- `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード
+- `AutoSaveTrigger`: オートセーブの規則。ターンの変化を覚えておき、出来事が終わったら1回だけ保存する。ロードで届いた通知では保存しない
+- `AutoSaveIndicator`: 「AUTO SAVING...」と「AUTO SAVE COMPLETE!」の表示
+- `GameSaveService`: ファイルへの保存と、シーンを読み込み直すロード。タイトルから本編へ移る `BeginGame` も同じ仕組みを使う
+- `SaveSlots`: 手動とオートの2つの保存先。起動時は、後に保存した方から始める
 - `ManualSaveMenu`: メニュー。`CapturesClick` がtrueの間、会話、インタラクト、攻撃はクリックを無視する
 
 `FungusManager` はロードでシーンを読み込み直しても残ります。画面の暗転や音量など、そこに残る状態は `GameSaveService` が戻します。

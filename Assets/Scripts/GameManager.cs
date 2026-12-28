@@ -20,7 +20,9 @@ public class GameManager : MonoBehaviour
         // Flowchartのコマンドや各部品がStartで準備を終えるのを待つ
         yield return null;
         if (gameSave.RestorePending()) yield break;
+
         flowchart.ExecuteBlock(FirstBlock);
+        gameSave.ShowScreen();
     }
 
     public int GetCurrentTurn()

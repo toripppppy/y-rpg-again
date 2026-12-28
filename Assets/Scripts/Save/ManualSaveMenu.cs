@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// 手動セーブとロードのメニュー。開いている間はゲームを止める。
+/// 手動セーブと、手動・オートそれぞれのロードのメニュー。開いている間はゲームを止める。
 /// </summary>
 // クリックが会話や攻撃に伝わる前に判定するため、ほかのUpdateより先に動かす
 [DefaultExecutionOrder(-100)]
@@ -16,14 +16,17 @@ public sealed class ManualSaveMenu : MonoBehaviour
     [SerializeField] private Button openButton;
     [SerializeField] private GameObject panel;
     [SerializeField] private Button saveButton;
-    [SerializeField] private Button loadButton;
     [SerializeField] private Button closeButton;
-    [SerializeField] private TMP_Text savedDataText;
+    [SerializeField] private Button manualLoadButton;
+    [SerializeField] private TMP_Text manualDataText;
+    [SerializeField] private Button autoLoadButton;
+    [SerializeField] private TMP_Text autoDataText;
     [SerializeField] private TMP_Text resultText;
 
     private readonly List<DialogInput> pausedInputs = new List<DialogInput>();
     private DialogInput[] dialogInputs;
     private float timeScaleBeforeOpen = 1f;
+    private Camera openButtonCamera;
 
     /// <summary>
     /// クリックがこのメニューへの操作かどうか。trueの間、ゲーム側はクリックを無視する。
@@ -34,7 +37,8 @@ public sealed class ManualSaveMenu : MonoBehaviour
     {
         openButton.onClick.AddListener(Open);
         saveButton.onClick.AddListener(Save);
-        loadButton.onClick.AddListener(Load);
+        manualLoadButton.onClick.AddListener(() => Load(GameSaveService.Slots.Manual));
+        autoLoadButton.onClick.AddListener(() => Load(GameSaveService.Slots.Auto));
         closeButton.onClick.AddListener(Close);
         panel.SetActive(false);
     }
@@ -42,12 +46,14 @@ public sealed class ManualSaveMenu : MonoBehaviour
     private void Start()
     {
         dialogInputs = FindObjectsOfType<DialogInput>(true);
+        // 開くボタンは、アイテムボタンと同じCanvasにある
+        openButtonCamera = openButton.GetComponentInParent<Canvas>().worldCamera;
     }
 
     private void Update()
     {
         CapturesClick = panel.activeSelf || RectTransformUtility.RectangleContainsScreenPoint(
-            (RectTransform)openButton.transform, Input.mousePosition);
+            (RectTransform)openButton.transform, Input.mousePosition, openButtonCamera);
 
         if (CapturesClick) PauseDialogInputs();
         else ResumeDialogInputs();
@@ -62,6 +68,8 @@ public sealed class ManualSaveMenu : MonoBehaviour
 
     public void Open()
     {
+        if (panel.activeSelf) return;
+
         timeScaleBeforeOpen = Time.timeScale;
         Time.timeScale = 0f;
         resultText.text = "";
@@ -85,27 +93,24 @@ public sealed class ManualSaveMenu : MonoBehaviour
         ClearSelection();
     }
 
-    private void Load()
+    private void Load(SaveFileRepository source)
     {
         // 成功するとシーンごと読み込み直され、このメニューも閉じる
-        if (!gameSave.TryLoad(out string message)) resultText.text = message;
+        if (!gameSave.TryLoad(source, out string message)) resultText.text = message;
         ClearSelection();
     }
 
     private void ShowSavedData()
     {
-        bool canLoad = GameSaveService.Repository.TryLoad(out GameSaveData data, out string problem);
-        loadButton.interactable = canLoad;
-        if (!canLoad)
-        {
-            savedDataText.text = problem;
-            return;
-        }
+        ShowSlot(GameSaveService.Slots.Manual, manualDataText, manualLoadButton);
+        ShowSlot(GameSaveService.Slots.Auto, autoDataText, autoLoadButton);
+    }
 
-        string player = string.IsNullOrEmpty(data.player.name)
-            ? "名前未登録"
-            : $"{data.player.name}  Lv.{data.player.level}";
-        savedDataText.text = $"{data.savedAt}\n{player}";
+    private static void ShowSlot(SaveFileRepository slot, TMP_Text text, Button loadButton)
+    {
+        bool canLoad = slot.TryLoad(out GameSaveData data, out string problem);
+        loadButton.interactable = canLoad;
+        text.text = canLoad ? SaveSummary.Describe(data) : problem;
     }
 
     // 選択されたままだと、会話を送るキーでもう一度ボタンが押される
